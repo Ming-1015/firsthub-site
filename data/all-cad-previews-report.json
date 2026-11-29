@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-25T13:07:24.033922+00:00",
-  "total": 497,
-  "ok": 348,
+  "generatedAt": "2026-11-29T12:09:21.446209+00:00",
+  "total": 498,
+  "ok": 349,
   "unavailable": [
     {
       "program": "frc",
@@ -321,16 +321,16 @@
     {
       "program": "frc",
       "year": "2023",
-      "url": "https://cad.onshape.com/documents/025c7f8286f7bc12b9a5687f/w/c4c805dce1765a4553e2e975/e/46b57c164a385ce525078a4a",
+      "url": "https://cad.onshape.com/documents/230339548ba1828471e00cef/w/7608c62ea34bc84ee4acccd[…]ec5e1812bae3918?renderMode=0&uiState=6436b79f99bcb7580ba64f8e",
       "status": "unavailable",
-      "reason": "Field structure, not a robot model"
+      "reason": "Public CAD page HTTP 400"
     },
     {
       "program": "frc",
       "year": "2023",
-      "url": "https://cad.onshape.com/documents/230339548ba1828471e00cef/w/7608c62ea34bc84ee4acccd[…]ec5e1812bae3918?renderMode=0&uiState=6436b79f99bcb7580ba64f8e",
+      "url": "https://cad.onshape.com/documents/025c7f8286f7bc12b9a5687f/w/c4c805dce1765a4553e2e975/e/46b57c164a385ce525078a4a",
       "status": "unavailable",
-      "reason": "Public CAD page HTTP 400"
+      "reason": "Field structure, not a robot model"
     },
     {
       "program": "frc",
@@ -870,15 +870,22 @@
     },
     {
       "program": "frc",
+      "year": "2025",
+      "url": "https://cad.onshape.com/documents/4c5e2ea12b5cd01cf3661d92/w/b89d262a51dc00d48009a6da/e/022b3839db0b9eb6d8878a1b?configuration=default&renderMode=0&uiState=680e5d4b93a2077c70aad2de",
+      "status": "unavailable",
+      "reason": "APIRequestContext.get: read ETIMEDOUT\n"
+    },
+    {
+      "program": "frc",
       "year": "2026",
-      "url": "https://cad.onshape.com/documents/5ecc898cff8ae4946b92e94a/w/d27bf04ce51574f76cea7806/e/faa15bebd0a39e373d4c80a6",
+      "url": "https://cad.onshape.com/documents/ada8ff6f8c5990ca6d2d3794/w/6db7f431e217828ea44730ad/e/92040711896e6cf93b507a03",
       "status": "unavailable",
       "reason": "Public model access returned HTTP 403"
     },
     {
       "program": "frc",
       "year": "2026",
-      "url": "https://cad.onshape.com/documents/ada8ff6f8c5990ca6d2d3794/w/6db7f431e217828ea44730ad/e/92040711896e6cf93b507a03",
+      "url": "https://cad.onshape.com/documents/5ecc898cff8ae4946b92e94a/w/d27bf04ce51574f76cea7806/e/faa15bebd0a39e373d4c80a6",
       "status": "unavailable",
       "reason": "Public model access returned HTTP 403"
     },
@@ -902,13 +909,6 @@
       "url": "https://grabcad.com/library/frc-2881-2025-competition-robot-1",
       "status": "unavailable",
       "reason": "Public CAD page HTTP 403"
-    },
-    {
-      "program": "frc",
-      "year": "2025",
-      "url": "https://cad.onshape.com/documents/4c5e2ea12b5cd01cf3661d92/w/b89d262a51dc00d48009a6da/e/022b3839db0b9eb6d8878a1b?configuration=default&renderMode=0&uiState=680e5d4b93a2077c70aad2de",
-      "status": "unavailable",
-      "reason": "APIRequestContext.get: read ETIMEDOUT\n"
     },
     {
       "program": "frc",
@@ -954,17 +954,17 @@
     },
     {
       "program": "ftc",
-      "year": "2023",
-      "url": "https://cad.onshape.com/documents/caf129466649d4d73a1cb931/w/a1cef9f47a7b0c356bb0030a/e/e3d790905dc0b6aeecf218c0?renderMode=0&uiState=6711a789067ce3720186c118",
-      "status": "unavailable",
-      "reason": "Linked tab is a field/layout or design sketch, not a robot model"
-    },
-    {
-      "program": "ftc",
       "year": "2024",
       "url": "https://cad.onshape.com/documents/5fb2d19e001ab6d2d16b4e4a/w/420b09c87a8fc1c1972f08b8/e/7c4509066a5287026858cb57?renderMode=0&uiState=66d71a3bd73c575d1b48886a",
       "status": "unavailable",
       "reason": "Linked CAD tab is missing or is not a renderable model"
+    },
+    {
+      "program": "ftc",
+      "year": "2023",
+      "url": "https://cad.onshape.com/documents/caf129466649d4d73a1cb931/w/a1cef9f47a7b0c356bb0030a/e/e3d790905dc0b6aeecf218c0?renderMode=0&uiState=6711a789067ce3720186c118",
+      "status": "unavailable",
+      "reason": "Linked tab is a field/layout or design sketch, not a robot model"
     },
     {
       "program": "ftc",
