@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-06T12:04:52.390846+00:00",
+  "generatedAt": "2026-12-09T16:53:08.048305+00:00",
   "total": 499,
-  "ok": 350,
+  "ok": 349,
   "unavailable": [
     {
       "program": "frc",
@@ -285,6 +285,13 @@
     },
     {
       "program": "frc",
+      "year": "2021",
+      "url": "https://cad.onshape.com/documents/b4e6eb8e1987dbd3f1c2a0e1/w/27b753ca3f12bae42ccd0165/e/127c5a982cfe9a346074609a",
+      "status": "unavailable",
+      "reason": "APIRequestContext.get: read ETIMEDOUT\n"
+    },
+    {
+      "program": "frc",
       "year": "2023",
       "url": "https://workbench.grabcad.com/workbench/projects/gcsk616gCdVvqH6jOjA261Fr03P2kKkb4rglN0IL1kVqZt#/folder/13160319",
       "status": "unavailable",
@@ -296,13 +303,6 @@
       "url": "https://cad.onshape.com/favicon.png",
       "status": "unavailable",
       "reason": "rendered image is unexpectedly small"
-    },
-    {
-      "program": "frc",
-      "year": "2021",
-      "url": "https://cad.onshape.com/documents/b4e6eb8e1987dbd3f1c2a0e1/w/27b753ca3f12bae42ccd0165/e/127c5a982cfe9a346074609a",
-      "status": "unavailable",
-      "reason": "APIRequestContext.get: read ETIMEDOUT\n"
     },
     {
       "program": "frc",
@@ -363,18 +363,18 @@
     {
       "program": "frc",
       "year": "2023",
-      "url": "https://grabcad.com/library/frc-elevator-concept-team-3255-the-supernurds-1",
-      "status": "unavailable",
-      "reason": "Public CAD page HTTP 403"
-    },
-    {
-      "program": "frc",
-      "year": "2023",
       "url": "https://cad.onshape.com/documents/f4d7887f5c15200e52717dea/w/413dcbdc27297173129bd6fd/e/3d402f0c641fef3932e5ecca",
       "status": "unavailable",
       "element": "D[0.5]-A[0]",
       "modelUrl": "https://cad.onshape.com/documents/f4d7887f5c15200e52717dea/w/413dcbdc27297173129bd6fd/e/3d402f0c641fef3932e5ecca",
       "reason": "rendered image is fully transparent"
+    },
+    {
+      "program": "frc",
+      "year": "2023",
+      "url": "https://grabcad.com/library/frc-elevator-concept-team-3255-the-supernurds-1",
+      "status": "unavailable",
+      "reason": "Public CAD page HTTP 403"
     },
     {
       "program": "frc",
@@ -421,21 +421,14 @@
     {
       "program": "frc",
       "year": "2023",
-      "url": "https://grabcad.com/library/frc-3739-2023-robot-1",
-      "status": "unavailable",
-      "reason": "Public CAD page HTTP 403"
-    },
-    {
-      "program": "frc",
-      "year": "2023",
       "url": "https://cad.onshape.com/documents/349b073a02a2b288c2e744cd/w/765ccc8029ae3eafcda20a6c/e/1b862aa5049bab7c845c2182",
       "status": "unavailable",
       "reason": "Public model access returned HTTP 403"
     },
     {
       "program": "frc",
-      "year": "2024",
-      "url": "https://grabcad.com/team.rembrandts.4481-1",
+      "year": "2023",
+      "url": "https://grabcad.com/library/frc-3739-2023-robot-1",
       "status": "unavailable",
       "reason": "Public CAD page HTTP 403"
     },
@@ -445,6 +438,13 @@
       "url": "http://2024cad.spectrum3847.org",
       "status": "unavailable",
       "reason": "Source does not expose a model-specific public preview"
+    },
+    {
+      "program": "frc",
+      "year": "2024",
+      "url": "https://grabcad.com/team.rembrandts.4481-1",
+      "status": "unavailable",
+      "reason": "Public CAD page HTTP 403"
     },
     {
       "program": "frc",
@@ -778,6 +778,13 @@
     {
       "program": "frc",
       "year": "2025",
+      "url": "https://cad.onshape.com/documents/bde8569b42ec0f5af0d86515/w/70dc491032ae30438d5e4f62/e/cbec1b4943a19b44103068e8?renderMode=0&uiState=683dd725cbfe025eb9f9aac6",
+      "status": "unavailable",
+      "reason": "APIRequestContext.get: read ETIMEDOUT\n"
+    },
+    {
+      "program": "frc",
+      "year": "2025",
       "url": "https://cad.onshape.com/documents/9cbf02227677401335d692ef/w/75683e7cf39cae607e53d9ef/e/3bd23a14081994a5f6fb2233",
       "status": "unavailable",
       "reason": "Public model access returned HTTP 403"
@@ -854,13 +861,6 @@
     },
     {
       "program": "frc",
-      "year": "2025",
-      "url": "https://cad.onshape.com/documents/4c5e2ea12b5cd01cf3661d92/w/b89d262a51dc00d48009a6da/e/022b3839db0b9eb6d8878a1b?configuration=default&renderMode=0&uiState=680e5d4b93a2077c70aad2de",
-      "status": "unavailable",
-      "reason": "APIRequestContext.get: read ETIMEDOUT\n"
-    },
-    {
-      "program": "frc",
       "year": "2026",
       "url": "https://cad.onshape.com/documents/82f388223d73fa02ca96f130/w/edba0688cc0d95081bcaf036/e/1425b8b3f7ceb2b3e60c22f9",
       "status": "unavailable",
@@ -891,15 +891,15 @@
     },
     {
       "program": "frc",
-      "year": "2026",
-      "url": "https://cad.onshape.com/documents?nodeId=4800c619891202ddd25ff95b&resourceType=folder",
+      "year": "2025",
+      "url": "https://cad.onshape.com/documents/4c5e2ea12b5cd01cf3661d92/w/b89d262a51dc00d48009a6da/e/022b3839db0b9eb6d8878a1b?configuration=default&renderMode=0&uiState=680e5d4b93a2077c70aad2de",
       "status": "unavailable",
-      "reason": "Source does not expose a model-specific public preview"
+      "reason": "APIRequestContext.get: read ETIMEDOUT\n"
     },
     {
       "program": "frc",
       "year": "2026",
-      "url": "https://cad.onshape.com/documents/f27c5f8596468dc99cf17a82",
+      "url": "https://cad.onshape.com/documents?nodeId=4800c619891202ddd25ff95b&resourceType=folder",
       "status": "unavailable",
       "reason": "Source does not expose a model-specific public preview"
     },
@@ -909,6 +909,13 @@
       "url": "https://grabcad.com/library/frc-2881-2025-competition-robot-1",
       "status": "unavailable",
       "reason": "Public CAD page HTTP 403"
+    },
+    {
+      "program": "frc",
+      "year": "2026",
+      "url": "https://cad.onshape.com/documents/f27c5f8596468dc99cf17a82",
+      "status": "unavailable",
+      "reason": "Source does not expose a model-specific public preview"
     },
     {
       "program": "frc",
@@ -1030,15 +1037,15 @@
     },
     {
       "program": "ftc",
-      "year": "2023",
-      "url": "https://wxyz19705.xyz/downloads/2024-cad.zip",
+      "year": "2024",
+      "url": "https://wxyz19705.xyz/downloads/2025-cad.zip",
       "status": "unavailable",
       "reason": "Source does not expose a model-specific public preview"
     },
     {
       "program": "ftc",
-      "year": "2024",
-      "url": "https://wxyz19705.xyz/downloads/2025-cad.zip",
+      "year": "2023",
+      "url": "https://wxyz19705.xyz/downloads/2024-cad.zip",
       "status": "unavailable",
       "reason": "Source does not expose a model-specific public preview"
     },
