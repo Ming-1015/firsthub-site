@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T16:46:28+00:00",
+  "generatedAt": "2026-12-12T18:15:37+00:00",
   "source": "YouTube public search metadata",
   "policy": "Original URLs only; no video files are downloaded or re-hosted.",
   "items": [
@@ -8,7 +8,7 @@
       "teamNumber": 14380,
       "teamName": "BotBuilders Robotics",
       "title": "14380 Hang - FTC CenterStage",
-      "views": 33106,
+      "views": 33110,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -18,24 +18,6 @@
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=IgF5ukoe12Y"
-        }
-      ]
-    },
-    {
-      "season": "2023",
-      "teamNumber": 11212,
-      "teamName": "The Clueless",
-      "title": "FTC Centerstage 416 Points World Record | The Clueless #11212",
-      "views": 22494,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=cmWv2sl5eg8",
-      "channel": "https://www.youtube.com/channel/UC_N2nSeYMJLRcUQwe-lEZgg",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=cmWv2sl5eg8"
         }
       ]
     },
@@ -63,7 +45,7 @@
       "teamNumber": 23396,
       "teamName": "Hivemind",
       "title": "FTC CENTERSTAGE Robot Reveal | FTC 23396 Hivemind",
-      "views": 13583,
+      "views": 13612,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -119,7 +101,7 @@
       "teamNumber": 11212,
       "teamName": "The Clueless",
       "title": "FTC Centerstage Worlds Finals Match 3 | The Clueless #11212",
-      "views": 10614,
+      "views": 10633,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -156,7 +138,7 @@
       "teamNumber": 17962,
       "teamName": "Ro2D2 Team",
       "title": "Ro2D2 FTC 17962 - CENTERSTAGE Robot Reveal",
-      "views": 9786,
+      "views": 9787,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -193,7 +175,7 @@
       "teamNumber": 11329,
       "teamName": "ICE Robotics",
       "title": "Avalanche Reveal FTC Centerstage",
-      "views": 7548,
+      "views": 7555,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -265,6 +247,24 @@
     },
     {
       "season": "2023",
+      "teamNumber": 14380,
+      "teamName": "BotBuilders Robotics",
+      "title": "14380 Blue BotBuilders - FTC - CenterStage 2+5 auto",
+      "views": 3760,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=kQ2zdAH-mWU",
+      "channel": "https://www.youtube.com/channel/UC6yhvAb53l4bRRyffJnCCRQ",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=kQ2zdAH-mWU"
+        }
+      ]
+    },
+    {
+      "season": "2023",
       "teamNumber": 18763,
       "teamName": "Texpand",
       "title": "18763 Texpand | Behind the Bot | FTC CENTERSTAGE Robot",
@@ -279,6 +279,25 @@
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=edE9Cp5Gcac"
+        }
+      ]
+    },
+    {
+      "season": "2023",
+      "teamNumber": 16413,
+      "teamName": "Lo-Ellen Robotics",
+      "title": "16413 Lo-Ellen Robotics | Behind the Bot | FTC CENTERSTAGE Robot",
+      "views": 3000,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=k9fKylzt1qM",
+      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
+      "publisher": "FUN Robotics Network",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=k9fKylzt1qM"
         }
       ]
     },
@@ -322,25 +341,6 @@
     },
     {
       "season": "2023",
-      "teamNumber": 16413,
-      "teamName": "Lo-Ellen Robotics",
-      "title": "16413 Lo-Ellen Robotics | Behind the Bot | FTC CENTERSTAGE Robot",
-      "views": 2900,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=k9fKylzt1qM",
-      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
-      "publisher": "FUN Robotics Network",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=k9fKylzt1qM"
-        }
-      ]
-    },
-    {
-      "season": "2023",
       "teamNumber": 7842,
       "teamName": "Browncoats",
       "title": "7842 Browncoats | Behind the Bot | FTC CENTERSTAGE Robot",
@@ -355,24 +355,6 @@
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=EKmbPZ-uLF8"
-        }
-      ]
-    },
-    {
-      "season": "2023",
-      "teamNumber": 6547,
-      "teamName": "FTC 6547",
-      "title": "CENTERSTAGE Robot in 3 Days, Sprint 6",
-      "views": 2065,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=EqiaiWWoOiY",
-      "channel": "https://www.youtube.com/channel/UCNqU5yogAoxuT7VWRqlmqAA",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=EqiaiWWoOiY"
         }
       ]
     },
@@ -567,24 +549,6 @@
     },
     {
       "season": "2023",
-      "teamNumber": 21627,
-      "teamName": "NinJava FTC",
-      "title": "NinJava 21627 Robot Reveal | FTC CenterStage 2023-2024",
-      "views": 613,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=sixJ5ui-aoY",
-      "channel": "https://www.youtube.com/channel/UCV4-omMtGfnP7xVxH9r9Dhw",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=sixJ5ui-aoY"
-        }
-      ]
-    },
-    {
-      "season": "2023",
       "teamNumber": 19502,
       "teamName": "The Moment Makers Robotics",
       "title": "FTC 19502 The Moment Makers - Robot Reveal Video - CENTERSTAGE",
@@ -606,7 +570,7 @@
       "teamNumber": 6547,
       "teamName": "FTC 6547",
       "title": "CENTERSTAGE Robot in 3 Days, Sprint 5",
-      "views": 288,
+      "views": 289,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -621,37 +585,19 @@
     },
     {
       "season": "2023",
-      "teamNumber": 10829,
-      "teamName": "Bay Robotics",
-      "title": "10829 Bay Robotics - FTC Centerstage Robot Reveal",
-      "views": 277,
+      "teamNumber": 3764,
+      "teamName": "SlicedBread FTC 3764",
+      "title": "Since Sliced Bread 2023-24 CenterStage Robot Design",
+      "views": 177,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=H7dKzcLmD_A",
-      "channel": "https://www.youtube.com/channel/UCIkT1qxB3TYtImBl5oyU3uA",
+      "source": "https://www.youtube.com/watch?v=YTf3CjnfAGQ",
+      "channel": "https://www.youtube.com/channel/UCitH3ZZK93XLLcY3dnahH0Q",
       "links": [
         {
           "type": "video",
-          "url": "https://www.youtube.com/watch?v=H7dKzcLmD_A"
-        }
-      ]
-    },
-    {
-      "season": "2023",
-      "teamNumber": 133,
-      "teamName": "Arrows133Robotics",
-      "title": "FTC 133 - 2023 Centerstage Robot Reveal",
-      "views": 134,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=lj_JmPN02tM",
-      "channel": "https://www.youtube.com/channel/UClNFUK_78YoQ9-tJjXmR39w",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=lj_JmPN02tM"
+          "url": "https://www.youtube.com/watch?v=YTf3CjnfAGQ"
         }
       ]
     },
@@ -679,7 +625,7 @@
       "teamNumber": 11146,
       "teamName": "FRC Team 4613 - Barker Redbacks",
       "title": "Barker Redbacks FTC 11146 - Robot Reveal 2024",
-      "views": 22496,
+      "views": 22528,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -716,7 +662,7 @@
       "teamNumber": 24033,
       "teamName": "Alphatronic Team",
       "title": "Alphatronic FTC 24033 - INTO THE DEEP Robot Reveal",
-      "views": 13154,
+      "views": 13183,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -790,7 +736,7 @@
       "teamNumber": 23224,
       "teamName": "Team 254: The Cheesy Poofs",
       "title": "FTC 23224 Cheesy Bytes: Into the Deep Robot Reveal",
-      "views": 9062,
+      "views": 9076,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -957,6 +903,25 @@
     },
     {
       "season": "2024",
+      "teamNumber": 26000,
+      "teamName": "Theseus Update",
+      "title": "26000 Theseus Update | Behind the Bot | INTO THE DEEP Robot",
+      "views": 6100,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=S1iN6Cf6MKI",
+      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
+      "publisher": "FUN Robotics Network",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=S1iN6Cf6MKI"
+        }
+      ]
+    },
+    {
+      "season": "2024",
       "teamNumber": 10355,
       "teamName": "Project Peacock",
       "title": "10355 Project Peacock | Behind the Bot | Into the Deep",
@@ -976,47 +941,10 @@
     },
     {
       "season": "2024",
-      "teamNumber": 26000,
-      "teamName": "Theseus Update",
-      "title": "26000 Theseus Update | Behind the Bot | INTO THE DEEP Robot",
-      "views": 6000,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=S1iN6Cf6MKI",
-      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
-      "publisher": "FUN Robotics Network",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=S1iN6Cf6MKI"
-        }
-      ]
-    },
-    {
-      "season": "2024",
-      "teamNumber": 21229,
-      "teamName": "FTC Quality Control",
-      "title": "V3 Robot Reveal | 21229 Quality Control | FTC Into The Deep",
-      "views": 5746,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=BFUfQVz3IF8",
-      "channel": "https://www.youtube.com/channel/UCgju4un24HEo6K-7Dk7WjAA",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=BFUfQVz3IF8"
-        }
-      ]
-    },
-    {
-      "season": "2024",
       "teamNumber": 11329,
       "teamName": "ICE Robotics",
       "title": "ICE Robotics Robot Reveal for FTC Into the Deep",
-      "views": 5363,
+      "views": 5373,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -1034,7 +962,7 @@
       "teamNumber": 19705,
       "teamName": "FTC WXYZ",
       "title": "19705 WXYZ Season Final REVEAL｜FTC 2024-25 Into The Deep",
-      "views": 5348,
+      "views": 5356,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -1272,24 +1200,6 @@
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=_it2l2fjKfw"
-        }
-      ]
-    },
-    {
-      "season": "2024",
-      "teamNumber": 11212,
-      "teamName": "The Clueless",
-      "title": "Into The Deep Robot Reveal | The Clueless #11212",
-      "views": 4030,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=b59i4gvJ94E",
-      "channel": "https://www.youtube.com/channel/UC_N2nSeYMJLRcUQwe-lEZgg",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=b59i4gvJ94E"
         }
       ]
     },
@@ -2058,7 +1968,7 @@
       "teamNumber": 23644,
       "teamName": "Skeleton Army",
       "title": "23644 Skeleton Army | Behind the Bot | INTO THE DEEP",
-      "views": 950,
+      "views": 951,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -2069,24 +1979,6 @@
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=mAAIFEiEghA"
-        }
-      ]
-    },
-    {
-      "season": "2024",
-      "teamNumber": 7129,
-      "teamName": "Robo Raiders FTC 7129",
-      "title": "Into The Deep Robot Reveal | Redemption",
-      "views": 892,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=f8l-FXgyzMY",
-      "channel": "https://www.youtube.com/channel/UCqGu2ovlhmKPtBJH4nuIkxQ",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=f8l-FXgyzMY"
         }
       ]
     },
@@ -2114,7 +2006,7 @@
       "teamNumber": 9864,
       "teamName": "Jug Rox Robotics",
       "title": "9864 Jug Rox Robotics | Behind the Bot | INTO THE DEEP",
-      "views": 759,
+      "views": 761,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -2130,19 +2022,19 @@
     },
     {
       "season": "2024",
-      "teamNumber": 10829,
-      "teamName": "Bay Robotics",
-      "title": "10829 Bay Robotics - FTC Into the Deep Robot Reveal: Michelle",
-      "views": 730,
+      "teamNumber": 24070,
+      "teamName": "TERBO FORGE",
+      "title": "FTC INTO THE DEEP Robot Reveal ( 2025 )  |  ALLNEW101 #24070",
+      "views": 645,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=G9L9Ewm0CdU",
-      "channel": "https://www.youtube.com/channel/UCIkT1qxB3TYtImBl5oyU3uA",
+      "source": "https://www.youtube.com/watch?v=Fx2XYUZXizk",
+      "channel": "https://www.youtube.com/channel/UCnEtXBNjksyNjE3gMHK0qLA",
       "links": [
         {
           "type": "video",
-          "url": "https://www.youtube.com/watch?v=G9L9Ewm0CdU"
+          "url": "https://www.youtube.com/watch?v=Fx2XYUZXizk"
         }
       ]
     },
@@ -2166,24 +2058,6 @@
     },
     {
       "season": "2024",
-      "teamNumber": 19502,
-      "teamName": "The Moment Makers Robotics",
-      "title": "FTC 19502 The Moment Makers - Robot Reveal Video - INTO THE DEEP",
-      "views": 205,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=-SFMPC39kPo",
-      "channel": "https://www.youtube.com/channel/UC3lKm5-gYPnCfNi7XQRCnTg",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=-SFMPC39kPo"
-        }
-      ]
-    },
-    {
-      "season": "2024",
       "teamNumber": 23513,
       "teamName": "I.N.T. Robotics",
       "title": "FTC Into the Deep - Robot in 2 Days - Team 23513 I.N.T.",
@@ -2202,19 +2076,37 @@
     },
     {
       "season": "2024",
-      "teamNumber": 21231,
-      "teamName": "FTC Forty-Two",
-      "title": "42 FTC 21231 - Into the Deep Robot Reveal -",
-      "views": 102,
+      "teamNumber": 14579,
+      "teamName": "Find Theta",
+      "title": "#14579 FTC Into the Deep Late Reveal",
+      "views": 190,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=9UfyJENPsec",
-      "channel": "https://www.youtube.com/channel/UCSKUJoQxF37bTctZsQNz08A",
+      "source": "https://www.youtube.com/watch?v=jOk18NyDxMs",
+      "channel": "https://www.youtube.com/channel/UCmeqlwDPxj4xt8sk0zNNCIA",
       "links": [
         {
           "type": "video",
-          "url": "https://www.youtube.com/watch?v=9UfyJENPsec"
+          "url": "https://www.youtube.com/watch?v=jOk18NyDxMs"
+        }
+      ]
+    },
+    {
+      "season": "2024",
+      "teamNumber": 23400,
+      "teamName": "FTC-UFORCE",
+      "title": "Robot Reveal - Falcon - Into the Deep - UFORCE #23400",
+      "views": 146,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=MgVMNCNAMQU",
+      "channel": "https://www.youtube.com/channel/UCH4CRQMC2AFIYkXtjqsYrAg",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=MgVMNCNAMQU"
         }
       ]
     },
@@ -2241,7 +2133,7 @@
       "teamNumber": 11047,
       "teamName": "Screw it 🔩 FTC & FRC Team",
       "title": "Robot in 1 Day Reveal - FTC DECODE 2026 | FTC Team 11047 Screw it !! &  @dr.player_Taiwan",
-      "views": 17186,
+      "views": 17200,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -2278,7 +2170,7 @@
       "teamNumber": 11329,
       "teamName": "ICE Robotics",
       "title": "Hailstorm Robot Reveal FTC Decode",
-      "views": 13019,
+      "views": 13168,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -2372,7 +2264,7 @@
       "teamNumber": 19705,
       "teamName": "FTC WXYZ",
       "title": "FTC DECODE 324 Points World Record | WXYZ #19705",
-      "views": 10008,
+      "views": 10015,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -2428,7 +2320,7 @@
       "teamNumber": 30030,
       "teamName": "Exodus",
       "title": "30030 Exodus | Behind the Bot | FTC DECODE Robot",
-      "views": 8600,
+      "views": 8800,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -2523,7 +2415,7 @@
       "teamNumber": 23521,
       "teamName": "DeSoto Technix",
       "title": "23521 DeSoto Technix | Behind the Bot | FTC DECODE Robot",
-      "views": 6600,
+      "views": 6700,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -2542,7 +2434,7 @@
       "teamNumber": 19705,
       "teamName": "FTC WXYZ",
       "title": "19705 WXYZ China Championship REVEAL｜FTC 2025-26 DECODE",
-      "views": 6594,
+      "views": 6621,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -2576,28 +2468,10 @@
     },
     {
       "season": "2025",
-      "teamNumber": 23435,
-      "teamName": "Gyrobotic Droids",
-      "title": "FTC DECODE 16 Artifact Autonomous-Gyrobotic Droids FTC 23435 ",
-      "views": 5413,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=u9Z66jvap2Q",
-      "channel": "https://www.youtube.com/channel/UCulJmF7GikgrpEEdF1xc5Og",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=u9Z66jvap2Q"
-        }
-      ]
-    },
-    {
-      "season": "2025",
       "teamNumber": 21050,
       "teamName": "MasterMinds",
       "title": "21050 MasterMinds | Behind the Bot | FTC DECODE Robot",
-      "views": 5400,
+      "views": 5500,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -2613,10 +2487,28 @@
     },
     {
       "season": "2025",
+      "teamNumber": 23435,
+      "teamName": "Gyrobotic Droids",
+      "title": "FTC DECODE 16 Artifact Autonomous-Gyrobotic Droids FTC 23435 ",
+      "views": 5419,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=u9Z66jvap2Q",
+      "channel": "https://www.youtube.com/channel/UCulJmF7GikgrpEEdF1xc5Og",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=u9Z66jvap2Q"
+        }
+      ]
+    },
+    {
+      "season": "2025",
       "teamNumber": 11329,
       "teamName": "I.C.E. Robotics",
       "title": "11329 I.C.E. Robotics | Behind the Bot | FTC DECODE Robot",
-      "views": 5300,
+      "views": 5400,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -2635,7 +2527,7 @@
       "teamNumber": 17861,
       "teamName": "CSH",
       "title": "17861 CSH | Behind the Bot | FTC DECODE Robot",
-      "views": 5100,
+      "views": 5200,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -2670,6 +2562,25 @@
     },
     {
       "season": "2025",
+      "teamNumber": 11260,
+      "teamName": "Up-A-Creek Robotics",
+      "title": "11260 Up-A-Creek Robotics | Behind the Bot | FTC DECODE Robot",
+      "views": 4700,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=wlRhoOZ8ZR0",
+      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
+      "publisher": "FUN Robotics Network",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=wlRhoOZ8ZR0"
+        }
+      ]
+    },
+    {
+      "season": "2025",
       "teamNumber": 23224,
       "teamName": "Cheesy Bytes",
       "title": "23224 Cheesy Bytes | Behind the Bot | FTC DECODE Robot",
@@ -2684,25 +2595,6 @@
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=mTXRrHnDBZs"
-        }
-      ]
-    },
-    {
-      "season": "2025",
-      "teamNumber": 11260,
-      "teamName": "Up-A-Creek Robotics",
-      "title": "11260 Up-A-Creek Robotics | Behind the Bot | FTC DECODE Robot",
-      "views": 4600,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=wlRhoOZ8ZR0",
-      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
-      "publisher": "FUN Robotics Network",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=wlRhoOZ8ZR0"
         }
       ]
     },
@@ -2727,6 +2619,25 @@
     },
     {
       "season": "2025",
+      "teamNumber": 25538,
+      "teamName": "ARRA",
+      "title": "25538 ARRA | Behind the Bot | DECODE Robot",
+      "views": 4300,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=hYe_oHoNsCs",
+      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
+      "publisher": "FUN Robotics Network",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=hYe_oHoNsCs"
+        }
+      ]
+    },
+    {
+      "season": "2025",
       "teamNumber": 23641,
       "teamName": "Cuberobot",
       "title": "23641 Cuberobot | Behind the Bot | FTC DECODE Robot",
@@ -2741,25 +2652,6 @@
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=7IuDxVvBye0"
-        }
-      ]
-    },
-    {
-      "season": "2025",
-      "teamNumber": 25538,
-      "teamName": "ARRA",
-      "title": "25538 ARRA | Behind the Bot | DECODE Robot",
-      "views": 4200,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=hYe_oHoNsCs",
-      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
-      "publisher": "FUN Robotics Network",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=hYe_oHoNsCs"
         }
       ]
     },
@@ -2860,6 +2752,24 @@
     },
     {
       "season": "2025",
+      "teamNumber": 19498,
+      "teamName": "Devolotics FTC",
+      "title": "2025 DECODE Robot Reveal | Devolotics #19498",
+      "views": 3313,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=-19RtfY4jd4",
+      "channel": "https://www.youtube.com/channel/UC_lXjN9lqJYP6-R5obdD79A",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=-19RtfY4jd4"
+        }
+      ]
+    },
+    {
+      "season": "2025",
       "teamNumber": 11146,
       "teamName": "Barker Redbacks",
       "title": "11146 Barker Redbacks | Behind the Bot | DECODE Robot",
@@ -2917,19 +2827,20 @@
     },
     {
       "season": "2025",
-      "teamNumber": 19498,
-      "teamName": "Devolotics FTC",
-      "title": "2025 DECODE Robot Reveal | Devolotics #19498",
-      "views": 3299,
+      "teamNumber": 10255,
+      "teamName": "RoboDux",
+      "title": "10255 RoboDux | Behind the Bot | DECODE Robot",
+      "views": 3100,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=-19RtfY4jd4",
-      "channel": "https://www.youtube.com/channel/UC_lXjN9lqJYP6-R5obdD79A",
+      "source": "https://www.youtube.com/watch?v=OcYtVLsyUpI",
+      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
+      "publisher": "FUN Robotics Network",
       "links": [
         {
           "type": "video",
-          "url": "https://www.youtube.com/watch?v=-19RtfY4jd4"
+          "url": "https://www.youtube.com/watch?v=OcYtVLsyUpI"
         }
       ]
     },
@@ -2949,25 +2860,6 @@
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=GFXoEtIMY48"
-        }
-      ]
-    },
-    {
-      "season": "2025",
-      "teamNumber": 10255,
-      "teamName": "RoboDux",
-      "title": "10255 RoboDux | Behind the Bot | DECODE Robot",
-      "views": 3000,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=OcYtVLsyUpI",
-      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
-      "publisher": "FUN Robotics Network",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=OcYtVLsyUpI"
         }
       ]
     },
@@ -3030,6 +2922,25 @@
     },
     {
       "season": "2025",
+      "teamNumber": 23286,
+      "teamName": "Lazer Robotics",
+      "title": "23286 Lazer Robotics | Behind the Bot | FTC DECODE Robot",
+      "views": 2900,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=a4HCmTSc78w",
+      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
+      "publisher": "FUN Robotics Network",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=a4HCmTSc78w"
+        }
+      ]
+    },
+    {
+      "season": "2025",
       "teamNumber": 11228,
       "teamName": "OverClucked Bots",
       "title": "11228 OverClucked Bots | Behind the Bot | DECODE Robot",
@@ -3063,25 +2974,6 @@
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=TD1ywruOkbg"
-        }
-      ]
-    },
-    {
-      "season": "2025",
-      "teamNumber": 23286,
-      "teamName": "Lazer Robotics",
-      "title": "23286 Lazer Robotics | Behind the Bot | FTC DECODE Robot",
-      "views": 2800,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=a4HCmTSc78w",
-      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
-      "publisher": "FUN Robotics Network",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=a4HCmTSc78w"
         }
       ]
     },
@@ -3182,6 +3074,25 @@
     },
     {
       "season": "2025",
+      "teamNumber": 772,
+      "teamName": "Golden Dragons",
+      "title": "772 Golden Dragons | Behind the Bot | FTC DECODE Robot",
+      "views": 2500,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=R6d9MqGzyz4",
+      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
+      "publisher": "FUN Robotics Network",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=R6d9MqGzyz4"
+        }
+      ]
+    },
+    {
+      "season": "2025",
       "teamNumber": 15993,
       "teamName": "infO(1)Robotics",
       "title": "15993 infO(1)Robotics | Behind the Bot | FTC DECODE Robot",
@@ -3196,25 +3107,6 @@
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=qS9vA0yD_SY"
-        }
-      ]
-    },
-    {
-      "season": "2025",
-      "teamNumber": 772,
-      "teamName": "Golden Dragons",
-      "title": "772 Golden Dragons | Behind the Bot | FTC DECODE Robot",
-      "views": 2400,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=R6d9MqGzyz4",
-      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
-      "publisher": "FUN Robotics Network",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=R6d9MqGzyz4"
         }
       ]
     },
@@ -3280,7 +3172,7 @@
       "teamNumber": 10084,
       "teamName": "Team Calamari",
       "title": "Team Calamari #10084: The Art of Autonomous FTC Decode",
-      "views": 2110,
+      "views": 2112,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -3298,7 +3190,7 @@
       "teamNumber": 25309,
       "teamName": "Team TALOS",
       "title": "TALOS #25309 Robot Reveal | 2025-2026 FTC Decode",
-      "views": 2026,
+      "views": 2032,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -3308,6 +3200,25 @@
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=cafSama9IZw"
+        }
+      ]
+    },
+    {
+      "season": "2025",
+      "teamNumber": 12611,
+      "teamName": "TechNova",
+      "title": "12611 TechNova | Behind the Bot | DECODE Robot",
+      "views": 2000,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=6n98Birxhg4",
+      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
+      "publisher": "FUN Robotics Network",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=6n98Birxhg4"
         }
       ]
     },
@@ -3346,25 +3257,6 @@
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=eOU4N3qMV9Y"
-        }
-      ]
-    },
-    {
-      "season": "2025",
-      "teamNumber": 12611,
-      "teamName": "TechNova",
-      "title": "12611 TechNova | Behind the Bot | DECODE Robot",
-      "views": 1900,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=6n98Birxhg4",
-      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
-      "publisher": "FUN Robotics Network",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=6n98Birxhg4"
         }
       ]
     },
@@ -3446,6 +3338,25 @@
     },
     {
       "season": "2025",
+      "teamNumber": 10644,
+      "teamName": "CyBugs",
+      "title": "10644 CyBugs | Behind the Bot | DECODE Robot",
+      "views": 1700,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=Y-Z5lVKryAo",
+      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
+      "publisher": "FUN Robotics Network",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=Y-Z5lVKryAo"
+        }
+      ]
+    },
+    {
+      "season": "2025",
       "teamNumber": 15083,
       "teamName": "Overclock",
       "title": "15083 Overclock | Behind the Bot | FTC DECODE Robot",
@@ -3498,25 +3409,6 @@
         {
           "type": "video",
           "url": "https://www.youtube.com/watch?v=2p25AhpJHW4"
-        }
-      ]
-    },
-    {
-      "season": "2025",
-      "teamNumber": 10644,
-      "teamName": "CyBugs",
-      "title": "10644 CyBugs | Behind the Bot | DECODE Robot",
-      "views": 1600,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=Y-Z5lVKryAo",
-      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
-      "publisher": "FUN Robotics Network",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=Y-Z5lVKryAo"
         }
       ]
     },
@@ -3582,7 +3474,7 @@
       "teamNumber": 15993,
       "teamName": "infO(1) Robotics",
       "title": "FTC Team #15993 infO(1)Robotics 2026 Robot Reveal - \"RYUUX\"",
-      "views": 1451,
+      "views": 1459,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -3752,7 +3644,7 @@
       "teamNumber": 30592,
       "teamName": "Little Potato Robotics",
       "title": "Robot Reveal Gen 2 #ftc #decode #robotics #robotreveal #littlepotato #30592 #gen2",
-      "views": 1133,
+      "views": 1134,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -3881,6 +3773,24 @@
     },
     {
       "season": "2025",
+      "teamNumber": 24108,
+      "teamName": "Boltic",
+      "title": "FTC Decode Robot Reveal Team BOLTIC #24108",
+      "views": 640,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=AerlxHeIEEA",
+      "channel": "https://www.youtube.com/channel/UCBVLM8I7fTPI8pLYKCsDc8w",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=AerlxHeIEEA"
+        }
+      ]
+    },
+    {
+      "season": "2025",
       "teamNumber": 22161,
       "teamName": "M-Tech Dark Matter",
       "title": "Kickoff Presentation - Dark Matter #22161",
@@ -3902,7 +3812,7 @@
       "teamNumber": 19705,
       "teamName": "WXYZ",
       "title": "19705 WXYZ | Behind the Bot | FTC BIOBUZZ Ri3D Robot",
-      "views": 26000,
+      "views": 27000,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -3921,7 +3831,7 @@
       "teamNumber": 19564,
       "teamName": "SWYFT Robotics",
       "title": "ITKAN x SWYFT BIOBUZZ Ri3D Robot Reveal (FTC 19564)",
-      "views": 22512,
+      "views": 22581,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -3939,7 +3849,7 @@
       "teamNumber": 10084,
       "teamName": "Team Calamari",
       "title": "BIOBUZZ FIRST Tech Challenge 200 point solo practice match by Team Calamari #10084",
-      "views": 19138,
+      "views": 19478,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -3976,7 +3886,7 @@
       "teamNumber": 16010,
       "teamName": "Astra Machina",
       "title": "16010 Astra Machina | Behind the Bot | FTC BIOBUZZ Robot",
-      "views": 16000,
+      "views": 17000,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -3995,7 +3905,7 @@
       "teamNumber": 21229,
       "teamName": "Quality Control",
       "title": "21229 Quality Control | Behind the Bot | FTC BIOBUZZ Robot",
-      "views": 14000,
+      "views": 15000,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -4014,7 +3924,7 @@
       "teamNumber": 21229,
       "teamName": "FTC Quality Control",
       "title": "[190 Score NP, World Record in Official Games, since 10/31/2026] FTC BIOBUZZ",
-      "views": 10454,
+      "views": 10674,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -4032,7 +3942,7 @@
       "teamNumber": 24909,
       "teamName": "StarLight",
       "title": "24909 StarLight | Behind the Bot | FTC BIOBUZZ Robot",
-      "views": 7100,
+      "views": 7300,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -4048,10 +3958,29 @@
     },
     {
       "season": "2026",
+      "teamNumber": 26000,
+      "teamName": "Theseus",
+      "title": "26000 Theseus | Behind the Bot | FTC BIOBUZZ Robot",
+      "views": 7300,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=6gQR3nZBr0k",
+      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
+      "publisher": "FUN Robotics Network",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=6gQR3nZBr0k"
+        }
+      ]
+    },
+    {
+      "season": "2026",
       "teamNumber": 21229,
       "teamName": "FTC Quality Control",
       "title": "[180 NP] BIOBUZZ WA Salk League Meet 1 Q3 21229, 27393 vs 16655, 35817",
-      "views": 5804,
+      "views": 6045,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -4069,7 +3998,7 @@
       "teamNumber": 21062,
       "teamName": "QUANT FTC",
       "title": "QUANT #21062 BIOBUZZ ROBOT REVEAL",
-      "views": 4923,
+      "views": 5228,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -4084,10 +4013,29 @@
     },
     {
       "season": "2026",
+      "teamNumber": 19666,
+      "teamName": "Forever Knight",
+      "title": "19666 Forever Knight | Behind the Bot | FTC BIOBUZZ Robot",
+      "views": 4800,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=AX95CnHD0YU",
+      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
+      "publisher": "FUN Robotics Network",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=AX95CnHD0YU"
+        }
+      ]
+    },
+    {
+      "season": "2026",
       "teamNumber": 14841,
       "teamName": "MeadowBots",
       "title": "FTC Team 14841 BIOBUZZ Robot Reveal 'Dark Horse'",
-      "views": 3585,
+      "views": 4227,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -4105,7 +4053,7 @@
       "teamNumber": 36477,
       "teamName": "Team Trionix FTC",
       "title": "56-Point Auto | FTC BIOBUZZ | TRIONIX #36477 | Douglasville Meet #2",
-      "views": 2783,
+      "views": 3199,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -4120,29 +4068,10 @@
     },
     {
       "season": "2026",
-      "teamNumber": 19666,
-      "teamName": "Forever Knight",
-      "title": "19666 Forever Knight | Behind the Bot | FTC BIOBUZZ Robot",
-      "views": 2400,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=AX95CnHD0YU",
-      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
-      "publisher": "FUN Robotics Network",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=AX95CnHD0YU"
-        }
-      ]
-    },
-    {
-      "season": "2026",
       "teamNumber": 19859,
       "teamName": "Team Reflection FTC",
       "title": "19859 26-27 BioBuzz Robot Reveal",
-      "views": 1701,
+      "views": 1744,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -4157,28 +4086,10 @@
     },
     {
       "season": "2026",
-      "teamNumber": 5237,
-      "teamName": "Loose Screws FTC5237",
-      "title": "Testing FTC Biobuzz Match Flow (Human Simulation) 🤖",
-      "views": 1219,
-      "posts": 0,
-      "sourceType": "team",
-      "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=MnRFg2Et3ok",
-      "channel": "https://www.youtube.com/channel/UCIMElZmPqt1eDEZYYyltgOA",
-      "links": [
-        {
-          "type": "video",
-          "url": "https://www.youtube.com/watch?v=MnRFg2Et3ok"
-        }
-      ]
-    },
-    {
-      "season": "2026",
       "teamNumber": 36563,
       "teamName": "FTC Team Prime Symmetry",
       "title": "FTC Team 36563 Prime Symmetry - Gurt Intake Design",
-      "views": 1201,
+      "views": 1240,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -4214,7 +4125,7 @@
       "teamNumber": 23070,
       "teamName": "DBS Robotics",
       "title": "A $700 Robot for FTC BIOBUZZ: BaseBot 2027 Presented by FRC 10131 and FTC 23070 Royal Turtles",
-      "views": 1060,
+      "views": 1073,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -4232,7 +4143,7 @@
       "teamNumber": 5115,
       "teamName": "YISE",
       "title": "5115 & 11308 Alumni Build a FTC Robot in Three Days 26-27 BIOBUZZ",
-      "views": 1040,
+      "views": 1041,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -4285,8 +4196,26 @@
       "season": "2026",
       "teamNumber": 21514,
       "teamName": "CDA Robotics, Flower Mound TX",
+      "title": "BioBuzz Intake FTC #21514 hungry hungry hippos",
+      "views": 315,
+      "posts": 0,
+      "sourceType": "team",
+      "sourcePlatform": "youtube",
+      "source": "https://www.youtube.com/watch?v=_QKVTlC7Epk",
+      "channel": "https://www.youtube.com/channel/UC3ZM9tq3TIIEQBDURgQjzAA",
+      "links": [
+        {
+          "type": "video",
+          "url": "https://www.youtube.com/watch?v=_QKVTlC7Epk"
+        }
+      ]
+    },
+    {
+      "season": "2026",
+      "teamNumber": 21514,
+      "teamName": "CDA Robotics, Flower Mound TX",
       "title": "FTC BioBuzz - First under shooter test - team #21514",
-      "views": 164,
+      "views": 171,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
@@ -4301,20 +4230,19 @@
     },
     {
       "season": "2026",
-      "teamNumber": 26000,
-      "teamName": "Theseus",
-      "title": "26000 Theseus | Behind the Bot | FTC BIOBUZZ Robot",
-      "views": 0,
+      "teamNumber": 13684,
+      "teamName": "InfinityTech Team",
+      "title": "FTC 13684 Infinity Tech States Robot Reveal | R2-BEE2 | BioBuzz 26-27",
+      "views": 41,
       "posts": 0,
       "sourceType": "team",
       "sourcePlatform": "youtube",
-      "source": "https://www.youtube.com/watch?v=6gQR3nZBr0k",
-      "channel": "https://www.youtube.com/channel/UCuJUknE5JjilAfNnmbvr22Q",
-      "publisher": "FUN Robotics Network",
+      "source": "https://www.youtube.com/watch?v=9OMfoowMbl0",
+      "channel": "https://www.youtube.com/channel/UCi6VKneC7amfZ0TyvEQLqKA",
       "links": [
         {
           "type": "video",
-          "url": "https://www.youtube.com/watch?v=6gQR3nZBr0k"
+          "url": "https://www.youtube.com/watch?v=9OMfoowMbl0"
         }
       ]
     }
@@ -4322,7 +4250,8 @@
   "teamValidation": {
     "source": "FIRST FTC Event Web team pages",
     "rejectedMissingTeamNumbers": [
-      503
+      503,
+      2027
     ]
   },
   "audit": [
@@ -4330,7 +4259,7 @@
       "season": "2023",
       "query": "FTC CENTERSTAGE robot reveal",
       "results": 50,
-      "accepted": 12
+      "accepted": 8
     },
     {
       "season": "2023",
@@ -4348,7 +4277,7 @@
       "season": "2024",
       "query": "FTC INTO THE DEEP robot reveal",
       "results": 50,
-      "accepted": 10
+      "accepted": 8
     },
     {
       "season": "2024",
@@ -4359,14 +4288,14 @@
     {
       "season": "2024",
       "query": "FTC INTO THE DEEP engineering portfolio team",
-      "results": 37,
+      "results": 38,
       "accepted": 0
     },
     {
       "season": "2025",
       "query": "FTC DECODE robot reveal",
       "results": 50,
-      "accepted": 10
+      "accepted": 11
     },
     {
       "season": "2025",
@@ -4377,56 +4306,56 @@
     {
       "season": "2025",
       "query": "FTC DECODE engineering portfolio team",
-      "results": 34,
+      "results": 35,
       "accepted": 1
     },
     {
       "season": "2026",
       "query": "FTC BIOBUZZ robot reveal team",
       "results": 50,
-      "accepted": 10
+      "accepted": 11
     },
     {
       "season": "2026",
       "query": "FTC BIOBUZZ robot walkthrough team",
       "results": 50,
-      "accepted": 10
+      "accepted": 9
     },
     {
       "season": "2026",
       "query": "FTC BIOBUZZ engineering notebook team",
-      "results": 35,
+      "results": 36,
       "accepted": 0
     },
     {
       "season": "2026",
       "query": "FTC BIOBUZZ build update team",
       "results": 50,
-      "accepted": 8
+      "accepted": 7
     },
     {
       "season": "2026",
       "query": "FTC BIOBUZZ Ri3D team robot",
       "results": 50,
-      "accepted": 9
+      "accepted": 10
     },
     {
       "season": "2026",
       "query": "FTC BIOBUZZ robot in three days team",
       "results": 50,
-      "accepted": 7
+      "accepted": 6
     },
     {
       "season": "2026",
       "query": "FTC BIOBUZZ CAD reveal team",
       "results": 50,
-      "accepted": 7
+      "accepted": 6
     },
     {
       "season": "2026",
       "query": "FTC BIOBUZZ open alliance team",
-      "results": 40,
-      "accepted": 0
+      "results": 41,
+      "accepted": 1
     },
     {
       "channel": "FUN Robotics Network",

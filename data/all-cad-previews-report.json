@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-09T16:53:08.048305+00:00",
+  "generatedAt": "2026-12-12T18:22:07.758360+00:00",
   "total": 499,
-  "ok": 349,
+  "ok": 351,
   "unavailable": [
     {
       "program": "frc",
@@ -285,13 +285,6 @@
     },
     {
       "program": "frc",
-      "year": "2021",
-      "url": "https://cad.onshape.com/documents/b4e6eb8e1987dbd3f1c2a0e1/w/27b753ca3f12bae42ccd0165/e/127c5a982cfe9a346074609a",
-      "status": "unavailable",
-      "reason": "APIRequestContext.get: read ETIMEDOUT\n"
-    },
-    {
-      "program": "frc",
       "year": "2023",
       "url": "https://workbench.grabcad.com/workbench/projects/gcsk616gCdVvqH6jOjA261Fr03P2kKkb4rglN0IL1kVqZt#/folder/13160319",
       "status": "unavailable",
@@ -363,18 +356,18 @@
     {
       "program": "frc",
       "year": "2023",
+      "url": "https://grabcad.com/library/frc-elevator-concept-team-3255-the-supernurds-1",
+      "status": "unavailable",
+      "reason": "Public CAD page HTTP 403"
+    },
+    {
+      "program": "frc",
+      "year": "2023",
       "url": "https://cad.onshape.com/documents/f4d7887f5c15200e52717dea/w/413dcbdc27297173129bd6fd/e/3d402f0c641fef3932e5ecca",
       "status": "unavailable",
       "element": "D[0.5]-A[0]",
       "modelUrl": "https://cad.onshape.com/documents/f4d7887f5c15200e52717dea/w/413dcbdc27297173129bd6fd/e/3d402f0c641fef3932e5ecca",
       "reason": "rendered image is fully transparent"
-    },
-    {
-      "program": "frc",
-      "year": "2023",
-      "url": "https://grabcad.com/library/frc-elevator-concept-team-3255-the-supernurds-1",
-      "status": "unavailable",
-      "reason": "Public CAD page HTTP 403"
     },
     {
       "program": "frc",
@@ -435,16 +428,16 @@
     {
       "program": "frc",
       "year": "2024",
-      "url": "http://2024cad.spectrum3847.org",
+      "url": "https://grabcad.com/team.rembrandts.4481-1",
       "status": "unavailable",
-      "reason": "Source does not expose a model-specific public preview"
+      "reason": "Public CAD page HTTP 403"
     },
     {
       "program": "frc",
       "year": "2024",
-      "url": "https://grabcad.com/team.rembrandts.4481-1",
+      "url": "http://2024cad.spectrum3847.org",
       "status": "unavailable",
-      "reason": "Public CAD page HTTP 403"
+      "reason": "Source does not expose a model-specific public preview"
     },
     {
       "program": "frc",
@@ -778,16 +771,16 @@
     {
       "program": "frc",
       "year": "2025",
-      "url": "https://cad.onshape.com/documents/bde8569b42ec0f5af0d86515/w/70dc491032ae30438d5e4f62/e/cbec1b4943a19b44103068e8?renderMode=0&uiState=683dd725cbfe025eb9f9aac6",
+      "url": "https://cad.onshape.com/documents/9cbf02227677401335d692ef/w/75683e7cf39cae607e53d9ef/e/3bd23a14081994a5f6fb2233",
       "status": "unavailable",
-      "reason": "APIRequestContext.get: read ETIMEDOUT\n"
+      "reason": "Public model access returned HTTP 403"
     },
     {
       "program": "frc",
       "year": "2025",
-      "url": "https://cad.onshape.com/documents/9cbf02227677401335d692ef/w/75683e7cf39cae607e53d9ef/e/3bd23a14081994a5f6fb2233",
+      "url": "https://cad.onshape.com/documents/4c5e2ea12b5cd01cf3661d92/w/b89d262a51dc00d48009a6da/e/022b3839db0b9eb6d8878a1b?configuration=default&renderMode=0&uiState=680e5d4b93a2077c70aad2de",
       "status": "unavailable",
-      "reason": "Public model access returned HTTP 403"
+      "reason": "APIRequestContext.get: read ETIMEDOUT\n"
     },
     {
       "program": "frc",
@@ -820,16 +813,16 @@
     {
       "program": "frc",
       "year": "2026",
-      "url": "https://cad.onshape.com/documents/3872562361eef3fa28b83e84/w/7b238e20915affe58e64da2a/e/1dd6858929f0dacad2928c6b",
+      "url": "https://cad.onshape.com/publications/341c28036803057c925caff9/w/9807293a99eff233ff6e7364/e/cd4778ff035d56840b4161a1?renderMode=0&uiState=6972a08ecf32f9f0cf061109",
       "status": "unavailable",
-      "reason": "Linked CAD tab is missing or is not a renderable model"
+      "reason": "Source does not expose a model-specific public preview"
     },
     {
       "program": "frc",
       "year": "2026",
-      "url": "https://cad.onshape.com/publications/341c28036803057c925caff9/w/9807293a99eff233ff6e7364/e/cd4778ff035d56840b4161a1?renderMode=0&uiState=6972a08ecf32f9f0cf061109",
+      "url": "https://cad.onshape.com/documents/3872562361eef3fa28b83e84/w/7b238e20915affe58e64da2a/e/1dd6858929f0dacad2928c6b",
       "status": "unavailable",
-      "reason": "Source does not expose a model-specific public preview"
+      "reason": "Linked CAD tab is missing or is not a renderable model"
     },
     {
       "program": "frc",
@@ -891,15 +884,15 @@
     },
     {
       "program": "frc",
-      "year": "2025",
-      "url": "https://cad.onshape.com/documents/4c5e2ea12b5cd01cf3661d92/w/b89d262a51dc00d48009a6da/e/022b3839db0b9eb6d8878a1b?configuration=default&renderMode=0&uiState=680e5d4b93a2077c70aad2de",
+      "year": "2026",
+      "url": "https://cad.onshape.com/documents?nodeId=4800c619891202ddd25ff95b&resourceType=folder",
       "status": "unavailable",
-      "reason": "APIRequestContext.get: read ETIMEDOUT\n"
+      "reason": "Source does not expose a model-specific public preview"
     },
     {
       "program": "frc",
       "year": "2026",
-      "url": "https://cad.onshape.com/documents?nodeId=4800c619891202ddd25ff95b&resourceType=folder",
+      "url": "https://cad.onshape.com/documents/f27c5f8596468dc99cf17a82",
       "status": "unavailable",
       "reason": "Source does not expose a model-specific public preview"
     },
@@ -909,13 +902,6 @@
       "url": "https://grabcad.com/library/frc-2881-2025-competition-robot-1",
       "status": "unavailable",
       "reason": "Public CAD page HTTP 403"
-    },
-    {
-      "program": "frc",
-      "year": "2026",
-      "url": "https://cad.onshape.com/documents/f27c5f8596468dc99cf17a82",
-      "status": "unavailable",
-      "reason": "Source does not expose a model-specific public preview"
     },
     {
       "program": "frc",
@@ -961,17 +947,17 @@
     },
     {
       "program": "ftc",
-      "year": "2024",
-      "url": "https://cad.onshape.com/documents/5fb2d19e001ab6d2d16b4e4a/w/420b09c87a8fc1c1972f08b8/e/7c4509066a5287026858cb57?renderMode=0&uiState=66d71a3bd73c575d1b48886a",
-      "status": "unavailable",
-      "reason": "Linked CAD tab is missing or is not a renderable model"
-    },
-    {
-      "program": "ftc",
       "year": "2023",
       "url": "https://cad.onshape.com/documents/caf129466649d4d73a1cb931/w/a1cef9f47a7b0c356bb0030a/e/e3d790905dc0b6aeecf218c0?renderMode=0&uiState=6711a789067ce3720186c118",
       "status": "unavailable",
       "reason": "Linked tab is a field/layout or design sketch, not a robot model"
+    },
+    {
+      "program": "ftc",
+      "year": "2024",
+      "url": "https://cad.onshape.com/documents/5fb2d19e001ab6d2d16b4e4a/w/420b09c87a8fc1c1972f08b8/e/7c4509066a5287026858cb57?renderMode=0&uiState=66d71a3bd73c575d1b48886a",
+      "status": "unavailable",
+      "reason": "Linked CAD tab is missing or is not a renderable model"
     },
     {
       "program": "ftc",
