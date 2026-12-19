@@ -908,6 +908,23 @@
       "category": "notebook",
       "verification": "docs-preview",
       "note": "Final draft"
+    },
+    {
+      "id": "team-37841-2026-shanghai-3",
+      "season": "2026",
+      "teamNumber": 37841,
+      "teamName": "Lightning Marlin",
+      "seasonLabel": "2026 BIOBUZZ",
+      "level": "Shanghai #3",
+      "award": "Engineering Portfolio",
+      "pdf": "https://firsthub.site/assets/portfolios/ftc/2026/37841-shanghai-3.pdf",
+      "sourceType": "team",
+      "source": "https://firsthub.site/assets/portfolios/ftc/2026/37841-shanghai-3.pdf",
+      "category": "portfolio",
+      "verification": "pdf-text",
+      "language": "zh",
+      "collection": "FTC 37841 · FIRSTHub",
+      "note": "工程笔记 · 上海第三场 · 16 pages"
     }
   ],
   "openTeams": [
