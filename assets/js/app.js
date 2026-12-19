@@ -487,9 +487,10 @@ function renderOpen(){
   $('opGrid').innerHTML = list.map(team=>{
     const links = [];
     if(team.cad) links.push(btn('cad','CAD',team.cad));
-    if(team.gh) links.push(btn('gh','Code',team.gh));
+    if(team.gh) links.push(btn('gh',team.codeLicense?'Code · '+team.codeLicense:'Code',team.gh));
     const teamVideos=team.ytVideos&&team.ytVideos.length?team.ytVideos:(team.yt?[{url:team.yt}]:[]);
     teamVideos.forEach((video,index)=>links.push(btn('video',teamVideos.length>1?'Video '+(index+1):'YouTube',video.url)));
+    if(team.technicalBook) links.push(btn('pres','Technical Book',team.technicalBook));
     if(team.ph) links.push(btn('pres','Photos',team.ph));
     if(team.site) links.push(btn('site',siteLabel,team.site));
     if(team.cd) links.push(btn('cd','Build Thread',team.cd));
@@ -653,9 +654,9 @@ function setSeasonGuide(y,updateUrl=true){
 Object.assign(I18N.en,{ftc_tab_style:"Season Style Guide",ftc_card_style:"Official FIRST brand guidelines, logos, and social media assets organized by season."});
 Object.assign(I18N['zh-CN'],{ftc_tab_style:"赛季风格指南",ftc_card_style:"按赛季整理 FIRST 官方品牌指南、Logo 与社交媒体素材。"});
 Object.assign(I18N['zh-TW'],{ftc_tab_style:"賽季風格指南",ftc_card_style:"依賽季整理 FIRST 官方品牌指南、Logo 與社群媒體素材。"});
-Object.assign(I18N.en,{ftc_stat_open:"Team open resources",ftc_stat_resources:"Technical resources",ftc_stat_sites:"Team-built websites",ftc_stat_portfolios:"Engineering notes"});
-Object.assign(I18N['zh-CN'],{ftc_stat_open:"队伍开源资料",ftc_stat_resources:"技术资源",ftc_stat_sites:"队伍自建网站",ftc_stat_portfolios:"工程笔记"});
-Object.assign(I18N['zh-TW'],{ftc_stat_open:"隊伍開源資料",ftc_stat_resources:"技術資源",ftc_stat_sites:"隊伍自建網站",ftc_stat_portfolios:"工程筆記"});
+Object.assign(I18N.en,{ftc_stat_open:"Team open resources",ftc_stat_resources:"Technical resources",ftc_stat_sites:"Team-built websites",ftc_stat_portfolios:"Portfolios & notebooks"});
+Object.assign(I18N['zh-CN'],{ftc_stat_open:"队伍公开资料",ftc_stat_resources:"技术资源",ftc_stat_sites:"队伍自建网站",ftc_stat_portfolios:"作品集与工程笔记"});
+Object.assign(I18N['zh-TW'],{ftc_stat_open:"隊伍公開資料",ftc_stat_resources:"技術資源",ftc_stat_sites:"隊伍自建網站",ftc_stat_portfolios:"作品集與工程筆記"});
 
 const FTC_DEMO_DATA={
   awards:[
@@ -785,11 +786,20 @@ function renderFtcStats(){
   ]:[['–',t('ftc_stat_portfolios')],['–',t('ftc_stat_open')],['–',t('ftc_stat_sites')],['–',t('ftc_stat_resources')]];
   document.querySelectorAll('.stat').forEach((node,i)=>{node.querySelector('.num').textContent=Number.isFinite(stats[i][0])?stats[i][0].toLocaleString():stats[i][0];node.querySelector('.lbl').textContent=stats[i][1];});
 }
+// Archive years are only available in sections with material from those seasons.
+const FTC_ARCHIVE={2016:'VELOCITY VORTEX',2017:'RELIC RECOVERY',2018:'ROVER RUCKUS',2019:'SKYSTONE',2020:'ULTIMATE GOAL',2021:'FREIGHT FRENZY',2022:'POWERPLAY'};
+function ftcYears(section){
+  if(section==='portfolios')return {...FTC_ARCHIVE,...FTC_SEASONS};
+  if(section==='open')return {2019:FTC_ARCHIVE[2019],2020:FTC_ARCHIVE[2020],2022:FTC_ARCHIVE[2022],...FTC_SEASONS};
+  return FTC_SEASONS;
+}
 function renderFtcSeasons(){
-  $('ftcSeasons').innerHTML=Object.keys(FTC_SEASONS).map(y=>'<button class="ftc-season-btn'+(y===ftcSeason?' active':'')+'" onclick="selectFtcSeason(\''+y+'\')"><strong>'+(y+'–'+String(Number(y)+1).slice(-2))+'</strong><small>'+FTC_SEASONS[y]+'</small></button>').join('');
+  const years=ftcYears(ftcCategory);
+  $('ftcSeasons').innerHTML=Object.keys(years).map(y=>'<button class="ftc-season-btn'+(y===ftcSeason?' active':'')+'" onclick="selectFtcSeason(\''+y+'\')"><strong>'+(y+'–'+String(Number(y)+1).slice(-2))+'</strong><small>'+years[y]+'</small></button>').join('');
 }
 function selectFtcSeason(y){
   ftcSeason=y;
+  ftcDetailFilter='all';
   renderFtcSeasons();
   renderFtcStats();
   if(ftcCategory!=='overview')renderFtcCards();
@@ -797,6 +807,8 @@ function selectFtcSeason(y){
 }
 function renderFtc(category,updateUrl=true){
   const overview=$('ftcOverview'),panel=$('ftcPanel');ftcCategory=category;ftcFilter='all';ftcDetailFilter='all';ftcSort='default';ftcFeatures.clear();
+  if(!Object.hasOwn(ftcYears(category),ftcSeason))ftcSeason=DEFAULT_FTC_SEASON;
+  renderFtcSeasons();
   document.querySelector('.ftc-seasonbar').hidden=(category==='overview'||category==='resources'||category==='sites');
   document.querySelectorAll('#ftcNav button').forEach(b=>b.classList.toggle('active',b.dataset.ftcTab===category));
   if(updateUrl) saveLibraryLocation();
@@ -828,11 +840,12 @@ function ftcAutoItems(){
       return short.length<=80?short:(fallback||short.slice(0,77)+'…');
     };
     const award=clean(x.award,t('ftc_all_levels'));
+    const kind=x.category==='notebook'?'Engineering Notebook':'Engineering Portfolio';
     const rating=clean(x.rating);
     const score=clean(x.score);
-    return {season:x.season,type:x.sourceType==='official'?'official':'community',detail:x.level||award,number:x.teamNumber,meta:(x.seasonLabel||'Season')+(x.level?' · '+x.level:''),title:'#'+x.teamNumber+' '+(x.teamName||x.title||'FTC Team'),desc:[award,rating,score].filter(Boolean).join(' · ')||t('ftc_public_portfolio'),source:String(x.source||'').includes('portfoliolab')?'FTC PortfolioLab':String(x.source||'').includes('open-vault-ftc')?'OpenVault':ftcLabel('Team-published'),url:x.pdf||x.source};
+    return {season:x.season,type:x.sourceType==='official'?'official':'community',detail:x.level||award,number:x.teamNumber,meta:(x.seasonLabel||'Season')+(x.level?' · '+x.level:''),title:'#'+x.teamNumber+' '+(x.teamName||x.title||'FTC Team'),desc:[kind,award===kind?'':award,x.language?.toUpperCase(),x.note,rating,score].filter(Boolean).join(' · ')||t('ftc_public_portfolio'),source:x.collection|| (String(x.source||'').includes('portfoliolab')?'FTC PortfolioLab':String(x.source||'').includes('open-vault-ftc')?'OpenVault':ftcLabel('Team-published')),origin:x.source!==x.pdf?x.source:null,url:x.pdf||x.source};
   });
-  if(ftcCategory==='open')return FTC_AUTO_DATA.openTeams.map(x=>({season:x.season,type:'team',detail:(x.tags||['build-thread'])[0],tags:x.tags||['build-thread'],previewAvailable:(x.cadPreviews||[]).some(p=>p.status==='ok'&&p.image)||!!(x.cadPreview&&x.cadPreviewVerified!==false),links:x.links||[],number:x.teamNumber||999999,numberLabel:x.teamProgram?x.teamProgram+' '+x.teamNumber:null,activity:x.activity||x.views||x.posts||0,sourcePlatform:x.sourcePlatform||'chief-delphi',meta:(x.teamNumber?t('ts_n')+' '+x.teamNumber+' · ':'')+(x.views?Number(x.views).toLocaleString()+' '+t('ftc_views'):(x.posts||0).toLocaleString()+' '+t('ftc_updates')),title:(x.teamName?x.teamName+' — ':'')+x.title,desc:x.sourcePlatform==='youtube'?t('ftc_public_video'):t('ftc_public_team_resource'),source:x.sourcePlatform==='youtube'?(x.publisher?'YouTube · '+x.publisher:'YouTube'):x.sourcePlatform==='github'?'GitHub':'Chief Delphi',url:x.source}));
+  if(ftcCategory==='open')return FTC_AUTO_DATA.openTeams.map(x=>({season:x.season,type:'team',detail:(x.tags||['build-thread'])[0],tags:x.tags||['build-thread'],previewAvailable:(x.cadPreviews||[]).some(p=>p.status==='ok'&&p.image)||!!(x.cadPreview&&x.cadPreviewVerified!==false),links:x.links||[],number:x.teamNumber||999999,numberLabel:x.teamProgram?x.teamProgram+' '+x.teamNumber:null,activity:x.activity||x.views||x.posts||0,sourcePlatform:x.sourcePlatform||'chief-delphi',meta:(x.teamNumber?t('ts_n')+' '+x.teamNumber+' · ':'')+(x.views?Number(x.views).toLocaleString()+' '+t('ftc_views'):(x.posts||0).toLocaleString()+' '+t('ftc_updates')),title:(x.teamName?x.teamName+' — ':'')+x.title,desc:x.sourcePlatform==='youtube'?t('ftc_public_video'):t('ftc_public_team_resource'),source:x.sourcePlatform==='youtube'?(x.publisher?'YouTube · '+x.publisher:'YouTube'):x.sourcePlatform==='github'?'GitHub':x.sourcePlatform==='website'?t('f_site'):'Chief Delphi',url:x.source}));
   if(ftcCategory==='sites')return (FTC_AUTO_DATA.sites||[]).map(x=>({season:'all',type:x.owner==='official'?'official':'community',detail:x.category,tags:[x.category],meta:ftcLabel(x.owner||'community')+' · '+ftcLabel(x.category),title:x.title,desc:LANG==='zh-CN'?x.description:t('ftc_resource_note'),source:t('ftc_reviewed_site'),url:x.url}));
   if(ftcCategory==='resources')return FTC_AUTO_DATA.resources.map(x=>({season:'all',type:x.sourceType==='official'?'official':'community',detail:x.category,tags:[x.category],meta:ftcLabel(x.sourceType==='official'?'official':'community')+' · '+ftcLabel(x.category),title:x.title,desc:LANG==='zh-CN'?x.description:t('ftc_resource_note'),source:x.sourceType==='official'?t('ftc_official_project'):t('ftc_community_project'),url:x.url}));
   return [];
@@ -895,7 +908,7 @@ function renderFtcCards(){
       const cad=(item.tags||[]).includes('cad')?'<span class="cad-prev"><span class="cad-dot"></span>3D</span>':'';
       const views=item.activity?'<span class="views">'+Number(item.activity).toLocaleString()+' '+(item.sourcePlatform==='youtube'?t('ftc_views'):t('ftc_updates'))+'</span>':'';
       const hasDirectSource=(item.links||[]).some(link=>link.url===item.url);
-      const sourceButton=hasDirectSource?'':'<a class="btn cd" href="'+esc(item.url)+'" target="_blank" rel="noopener">'+(item.sourcePlatform==='youtube'?'YouTube':item.sourcePlatform==='github'?'GitHub':'Build Thread')+'</a>';
+      const sourceButton=hasDirectSource?'':'<a class="btn cd" href="'+esc(item.url)+'" target="_blank" rel="noopener">'+(item.sourcePlatform==='youtube'?'YouTube':item.sourcePlatform==='github'?'GitHub':item.sourcePlatform==='website'?t('f_site'):'Build Thread')+'</a>';
       const sourceLine=item.sourcePlatform==='youtube'?'<div class="loc">'+t('ftc_source_label')+' '+esc(item.source)+'</div>':'';
       const previewAlt=t('cad_preview_alt').replace('{team}',String(item.number));
       const preview=original&&original.cadPreviews ? renderCadPreviews(original.cadPreviews,previewAlt) : original&&original.cadPreview&&original.cadPreviewUrl&&(item.links||[]).some(link=>link.type==='cad'&&link.url===original.cadPreviewUrl)
@@ -903,8 +916,9 @@ function renderFtcCards(){
       return '<div class="card team-resource-card">'+preview+'<div class="num">'+esc(item.numberLabel||item.number)+cad+views+'</div><div class="nm">'+esc(item.title)+'</div>'+(tags?'<div>'+tags+'</div>':'')+sourceLine+'<div class="links">'+direct+sourceButton+'</div></div>';
     }
     const tags=item.tags&&item.tags.length?'<div>'+item.tags.map(tag=>'<span class="tag-chip">'+esc(ftcLabel(tag))+'</span>').join('')+'</div>':'';
+    const origin=item.origin?'<a class="btn site" href="'+esc(item.origin)+'" target="_blank" rel="noopener">'+esc(item.source)+'</a>':'';
     const awardHeading=ftcCategory==='awards'?'<div class="award-name">'+esc(item.meta)+'</div>':'';
-    return '<div class="card">'+awardHeading+'<div class="nm">'+esc(item.title)+'</div><div class="note">'+esc(item.desc)+'</div>'+tags+'<div class="loc">'+t('ftc_source_label')+' '+esc(item.source)+'</div><div class="links"><a class="btn essay" href="'+esc(item.url)+'" target="_blank" rel="noopener">'+t('ftc_view_source')+'</a></div></div>';
+    return '<div class="card">'+awardHeading+'<div class="nm">'+esc(item.title)+'</div><div class="note">'+esc(item.desc)+'</div>'+tags+'<div class="loc">'+t('ftc_source_label')+' '+esc(item.source)+'</div><div class="links"><a class="btn essay" href="'+esc(item.url)+'" target="_blank" rel="noopener">'+t('ftc_view_source')+'</a>'+origin+'</div></div>';
   };
   const limitNote=t('ftc_render_limit').replace('{visible}',visible.length).replace('{total}',items.length);
   $('ftcContent').innerHTML=items.length?visible.map(renderCard).join('')+(items.length>visible.length?'<div class="info-box">'+limitNote+'</div>':''):'<div class="info-box">'+t('ftc_empty')+'</div>';
@@ -947,7 +961,7 @@ function readLibraryLocation(){
   if(program==='ftc'){
     return {
       program,
-      year:Object.hasOwn(FTC_SEASONS,year)?year:DEFAULT_FTC_SEASON,
+      year:Object.hasOwn(ftcYears(section),year)?year:DEFAULT_FTC_SEASON,
       section:Object.hasOwn(FTC_PANEL_COPY,section)?section:'overview'
     };
   }

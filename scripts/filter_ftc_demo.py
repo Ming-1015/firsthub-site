@@ -20,6 +20,7 @@ from html import unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+REVIEWED = json.loads((ROOT / "data/ftc-reviewed.json").read_text(encoding="utf-8"))
 DEFAULT_INPUT = ROOT / "data" / "ftc-demo-raw.json"
 DEFAULT_OUTPUT = ROOT / "data" / "ftc-demo.json"
 YOUTUBE_INPUT = ROOT / "data" / "ftc-youtube.json"
@@ -67,7 +68,6 @@ SITE_CATALOGUE = [
 ]
 
 CURATED_PORTFOLIOS = [
-    {"id": "team-9929-2024", "season": "2024", "teamNumber": 9929, "teamName": "Tech Ninja Team", "seasonLabel": "2024 Into The Deep", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://ftc9929.com/past-season-engineering-notebooks/", "sourceType": "team", "source": "https://ftc9929.com/past-season-engineering-notebooks/"},
     {"id": "team-17062-2024", "season": "2024", "teamNumber": 17062, "teamName": "Techalongs", "seasonLabel": "2024 Into The Deep", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://sites.google.com/view/techalongs/portfolios-notebooks", "sourceType": "team", "source": "https://sites.google.com/view/techalongs/portfolios-notebooks"},
     {"id": "team-19706-2024", "season": "2024", "teamNumber": 19706, "teamName": "Potential Energy", "seasonLabel": "2024 Into The Deep", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://www.potentialenergyftc.com/resources", "sourceType": "team", "source": "https://www.potentialenergyftc.com/resources"},
     {"id": "team-14374-2023", "season": "2023", "teamNumber": 14374, "teamName": "Dark Matter", "seasonLabel": "2023 Centerstage", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://darkmatterrobotics.com/wp-content/uploads/2024/03/14374_DMportfolio_CenterstageSTATE_FINAL-SMALL.pdf", "sourceType": "team", "source": "https://darkmatterrobotics.com/"},
@@ -76,20 +76,16 @@ CURATED_PORTFOLIOS = [
     {"id": "team-12971-2023", "season": "2023", "teamNumber": 12971, "teamName": "Ctrl-Y", "seasonLabel": "2023 Centerstage", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://ftc.ctrlyrobotics.org/seasons/2023-2024-centerstage/centerstage-engineering-portfolio", "sourceType": "team", "source": "https://ftc.ctrlyrobotics.org/seasons/2023-2024-centerstage/centerstage-engineering-portfolio"},
     {"id": "team-25268-2023", "season": "2023", "teamNumber": 25268, "teamName": "Powercut Robotics", "seasonLabel": "2023 Centerstage", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://powercut-robotics.org/resources/", "sourceType": "team", "source": "https://powercut-robotics.org/resources/"},
     {"id": "team-21227-2023", "season": "2023", "teamNumber": 21227, "teamName": "Legend", "seasonLabel": "2023 Centerstage", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://legendftc.wixsite.com/legendftc/season", "sourceType": "team", "source": "https://legendftc.wixsite.com/legendftc/season"},
-    {"id": "team-16818-2023", "season": "2023", "teamNumber": 16818, "teamName": "Hype-Birds", "seasonLabel": "2023 Centerstage", "level": "Team-published", "award": "Engineering Portfolio and Notebook", "pdf": "https://hypebirds.com/ep-en/", "sourceType": "team", "source": "https://hypebirds.com/ep-en/"},
     {"id": "team-23512-2023", "season": "2023", "teamNumber": 23512, "teamName": "TEAM X", "seasonLabel": "2023 Centerstage", "level": "Team-published", "award": "Engineering Notebook", "pdf": "https://assets.zyrosite.com/d95pJk5GXRUg4JeE/copy-of-engineering-notebook---centerstage-Yanq8Lpb9LIov5xo.pdf", "sourceType": "team", "source": "https://assets.zyrosite.com/d95pJk5GXRUg4JeE/copy-of-engineering-notebook---centerstage-Yanq8Lpb9LIov5xo.pdf"},
-    {"id": "team-9929-2023", "season": "2023", "teamNumber": 9929, "teamName": "Tech Ninja Team", "seasonLabel": "2023 Centerstage", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://ftc9929.com/past-season-engineering-notebooks/", "sourceType": "team", "source": "https://ftc9929.com/past-season-engineering-notebooks/"},
     {"id": "team-25268-2024", "season": "2024", "teamNumber": 25268, "teamName": "Powercut Robotics", "seasonLabel": "2024 Into The Deep", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://powercut-robotics.org/resources/", "sourceType": "team", "source": "https://powercut-robotics.org/resources/"},
     {"id": "team-25619-2024", "season": "2024", "teamNumber": 25619, "teamName": "Nova Pyra", "seasonLabel": "2024 Into The Deep", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://novapyra.org/24-25.html", "sourceType": "team", "source": "https://novapyra.org/24-25.html"},
     {"id": "team-23512-2024", "season": "2024", "teamNumber": 23512, "teamName": "TEAM X", "seasonLabel": "2024 Into The Deep", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://assets.zyrosite.com/d95pJk5GXRUg4JeE/copy-of-engineering-portfolio_itd-new-A0x1JM7BjGh6Zv8D.pdf", "sourceType": "team", "source": "https://assets.zyrosite.com/d95pJk5GXRUg4JeE/copy-of-engineering-portfolio_itd-new-A0x1JM7BjGh6Zv8D.pdf"},
     {"id": "team-21227-2024", "season": "2024", "teamNumber": 21227, "teamName": "Legend", "seasonLabel": "2024 Into The Deep", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://legendftc.wixsite.com/legendftc/season", "sourceType": "team", "source": "https://legendftc.wixsite.com/legendftc/season"},
-    {"id": "team-16818-2024", "season": "2024", "teamNumber": 16818, "teamName": "Hype-Birds", "seasonLabel": "2024 Into The Deep", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://hypebirds.com/ep-en/", "sourceType": "team", "source": "https://hypebirds.com/ep-en/"},
     {"id": "team-5189-2024", "season": "2024", "teamNumber": 5189, "teamName": "Wolves Robotics", "seasonLabel": "2024 Into The Deep", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://www.5189wolvesrobotics.com/archive.html", "sourceType": "team", "source": "https://www.5189wolvesrobotics.com/archive.html"},
     {"id": "team-22985-2025", "season": "2025", "teamNumber": 22985, "teamName": "Paraducks", "seasonLabel": "2025 Decode", "level": "Team-published", "award": "Engineering Notebook", "pdf": "https://team22985.vercel.app/", "sourceType": "team", "source": "https://team22985.vercel.app/"},
     {"id": "team-30439-2025", "season": "2025", "teamNumber": 30439, "teamName": "Cool Name Pending", "seasonLabel": "2025 Decode", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://coolnamepending.vercel.app/", "sourceType": "team", "source": "https://coolnamepending.vercel.app/"},
     {"id": "team-25005-2025", "season": "2025", "teamNumber": 25005, "teamName": "Tech Infinity", "seasonLabel": "2025 Decode", "level": "Team-published", "award": "Engineering Notebook", "pdf": "https://saipranav.in/documents/", "sourceType": "team", "source": "https://saipranav.in/documents/"},
     {"id": "team-19859-2025", "season": "2025", "teamNumber": 19859, "teamName": "Reflection", "seasonLabel": "2025 Decode", "level": "Team-published", "award": "Engineering Notebook", "pdf": "https://www.19859.org/", "sourceType": "team", "source": "https://www.19859.org/"},
-    {"id": "team-16818-2025", "season": "2025", "teamNumber": 16818, "teamName": "Hype-Birds", "seasonLabel": "2025 Decode", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://hypebirds.com/ep-en/", "sourceType": "team", "source": "https://hypebirds.com/ep-en/"},
     {"id": "team-24176-2025", "season": "2025", "teamNumber": 24176, "teamName": "CYBER-NAUTS", "seasonLabel": "2025 Decode", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://www.scdcorp.org/wp-content/uploads/2026/02/2025-2026-CYBER-NAUTS-24176-Engineering-Portfolio.pdf", "sourceType": "team", "source": "https://www.scdcorp.org/wp-content/uploads/2026/02/2025-2026-CYBER-NAUTS-24176-Engineering-Portfolio.pdf"},
     {"id": "team-5189-2025", "season": "2025", "teamNumber": 5189, "teamName": "Wolves Robotics", "seasonLabel": "2025 Decode", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://www.5189wolvesrobotics.com/archive.html", "sourceType": "team", "source": "https://www.5189wolvesrobotics.com/archive.html"},
     {"id": "team-33958-2025", "season": "2025", "teamNumber": 33958, "teamName": "Tech Tigers", "seasonLabel": "2025 Decode", "level": "Team-published", "award": "Engineering Portfolio", "pdf": "https://www.techtigers.team/ftc/decode", "sourceType": "team", "source": "https://www.techtigers.team/ftc/decode"},
@@ -130,6 +126,11 @@ REJECTED_PUBLIC_VIDEO_URLS = {
 }
 
 
+SITE_CATALOGUE.extend(REVIEWED["sites"])
+CURATED_PORTFOLIOS.extend(REVIEWED["portfolios"])
+CURATED_TEAM_RESOURCES.extend(REVIEWED["openTeams"])
+
+
 def award_category(name: str) -> str:
     text = name.lower()
     for key, terms in {
@@ -150,6 +151,24 @@ def clean_mojibake(value: str) -> str:
         return value.encode("latin-1").decode("utf-8")
     except (UnicodeEncodeError, UnicodeDecodeError):
         return value
+
+
+def document_category(item):
+    return "notebook" if item.get("award") == "Engineering Notebook" else "portfolio"
+
+
+def add_reviewed_links(records):
+    # Attach resources to the existing card even if other videos feature the same team.
+    for addition in REVIEWED["addLinks"]:
+        for item in records:
+            if (item["season"], item["teamNumber"], item["source"]) != (
+                addition["season"], addition["teamNumber"], addition["source"]
+            ):
+                continue
+            urls = {link["url"] for link in item["links"]}
+            item["links"].extend(link for link in addition["links"] if link["url"] not in urls)
+            item["tags"] = open_tags(item)
+            break
 
 
 def normalize_portfolio_season(item: dict) -> None:
@@ -181,10 +200,11 @@ def open_tags(item: dict) -> list[str]:
         "cad": ("cad", "onshape", "solidworks"), "code": ("code", "github", "software"),
         "video": ("video", "youtube", "reveal"), "portfolio": ("portfolio", "notebook"),
     }
-    tags.extend(tag for tag, terms in checks.items() if any(term in text for term in terms))
+    link_types = {link.get("type") for link in item.get("links", [])}
+    tags.extend(tag for tag, terms in checks.items() if tag in link_types or any(term in text for term in terms))
     # "DECODE" is a game name, not a public code release.  Keep a code tag only
     # when the word is standalone or a recognized source-control/software URL is present.
-    if "code" in tags and not (re.search(r"\bcode\b", text) or "github" in text or "gitlab" in text or "software" in text):
+    if "code" in tags and "code" not in link_types and not (re.search(r"\bcode\b", text) or "github" in text or "gitlab" in text or "software" in text):
         tags.remove("code")
     if any(link.get("type") == "website" for link in item.get("links", [])):
         tags.append("website")
@@ -338,7 +358,7 @@ def main() -> None:
             normalize_portfolio_season(item)
             if isinstance(item.get("pdf"), str) and item["pdf"].startswith("/http"):
                 item["pdf"] = item["pdf"][1:]
-            item["category"] = "portfolio"
+            item["category"] = document_category(item)
             portfolios.append(item)
 
     portfolios, portfolio_conflicts = merge_portfolios(previous.get('portfolios', []), portfolios)
@@ -390,6 +410,7 @@ def main() -> None:
         open_teams.append(item)
 
     open_teams = split_stuy_cards(open_teams)
+    add_reviewed_links(open_teams)
     resources = catalogue(RESOURCE_CATALOGUE, args.check_links)
     sites = catalogue(SITE_CATALOGUE, args.check_links)
     result = {
