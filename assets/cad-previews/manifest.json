@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T09:19:53.121493+00:00",
+  "generatedAt": "2026-12-22T10:19:39.019397+00:00",
   "entries": [
     {
       "year": "2021",
@@ -529,6 +529,16 @@
       "element": "Assembly 1",
       "angle": "front-upper-three-quarter",
       "updatedAt": "2026-08-27T08:27:41.293357+00:00",
+      "status": "ok"
+    },
+    {
+      "year": "2023",
+      "team": 5962,
+      "cad": "https://cad.onshape.com/documents/d0c560816d13493de830b17c/w/319be9e2efc57ad318db494c/e/e8d4bda210f25e2703e77a3f",
+      "preview": "assets/cad-previews/2023/5962-8aad70b655.webp",
+      "element": "Robot",
+      "angle": "front-upper-three-quarter",
+      "updatedAt": "2026-12-22T10:18:56.254819+00:00",
       "status": "ok"
     },
     {
@@ -3009,15 +3019,15 @@
     },
     {
       "year": "2025",
-      "team": 5987,
-      "cad": "https://cad.onshape.com/documents/3872562361eef3fa28b83e84/w/7b238e20915affe58e64da2a/e/1dd6858929f0dacad2928c6b",
-      "error": "linked Onshape document contains feature tests, not a robot"
-    },
-    {
-      "year": "2025",
       "team": 3128,
       "cad": "https://cad.onshape.com/documents/00ea27a90cec75eb80e2ea96/w/0107499ee3efe69934cc9f5d/e/a4703719d315ae179b4492ec",
       "error": "element catalogue returned HTTP 403"
+    },
+    {
+      "year": "2025",
+      "team": 5987,
+      "cad": "https://cad.onshape.com/documents/3872562361eef3fa28b83e84/w/7b238e20915affe58e64da2a/e/1dd6858929f0dacad2928c6b",
+      "error": "linked Onshape document contains feature tests, not a robot"
     },
     {
       "year": "2025",
@@ -3065,12 +3075,6 @@
       "year": "2025",
       "team": 1559,
       "cad": "https://cad.onshape.com/documents/540be85a4d2385fb6d1e0525/w/4b1040f8f2e83009145cf54c/e/21b9c766e479305ae04ec6b4?configuration=List_7MTqPkDlmgKl36%253Dmk5i%253BList_izn2Vkam75av15%253DKraken_X44&renderMode=0&uiState=6946cbb3d3fcd00f9b73a3ac",
-      "error": "element catalogue returned HTTP 403"
-    },
-    {
-      "year": "2025",
-      "team": 2423,
-      "cad": "https://cad.onshape.com/documents/42cd5bb2277b762ed1d60d53/w/64d9756f120a33c7575fd59a/e/d23c2f0a5c972777845d5290?renderMode=0&uiState=696162381daa77607ba3201e",
       "error": "element catalogue returned HTTP 403"
     }
   ]
