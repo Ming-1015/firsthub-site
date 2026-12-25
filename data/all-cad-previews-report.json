@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T10:24:37.602242+00:00",
+  "generatedAt": "2026-12-25T10:41:08.583157+00:00",
   "total": 506,
-  "ok": 357,
+  "ok": 355,
   "unavailable": [
     {
       "program": "frc",
@@ -370,18 +370,18 @@
     {
       "program": "frc",
       "year": "2023",
+      "url": "https://cad.onshape.com/documents?nodeId=f06001a1c60020a0aa7d0c29&resourceType=folder",
+      "status": "unavailable",
+      "reason": "Source does not expose a model-specific public preview"
+    },
+    {
+      "program": "frc",
+      "year": "2023",
       "url": "https://cad.onshape.com/documents/f4d7887f5c15200e52717dea/w/413dcbdc27297173129bd6fd/e/3d402f0c641fef3932e5ecca",
       "status": "unavailable",
       "element": "D[0.5]-A[0]",
       "modelUrl": "https://cad.onshape.com/documents/f4d7887f5c15200e52717dea/w/413dcbdc27297173129bd6fd/e/3d402f0c641fef3932e5ecca",
       "reason": "rendered image is fully transparent"
-    },
-    {
-      "program": "frc",
-      "year": "2023",
-      "url": "https://cad.onshape.com/documents?nodeId=f06001a1c60020a0aa7d0c29&resourceType=folder",
-      "status": "unavailable",
-      "reason": "Source does not expose a model-specific public preview"
     },
     {
       "program": "frc",
@@ -407,16 +407,16 @@
     {
       "program": "frc",
       "year": "2023",
-      "url": "https://cad.onshape.com/documents/2b6dadea9394d68eea31bae7/w/4be25253171208bd1ce117ca/e/7350c1020601ebcd4c7a8224",
+      "url": "https://workbench.grabcad.com/workbench/projects/gcfBB2uPLClIHgOQXHk5KZZOQt9lMWRc63Rhw3AEpr_Een#/space/gcBoZrE8wPFRZlAdVIxQWgGhoR9_B91CE14Riin2B_gopi",
       "status": "unavailable",
-      "reason": "Public model access returned HTTP 403"
+      "reason": "APIRequestContext.get: getaddrinfo ENOTFOUND workbench.grabcad.com\n"
     },
     {
       "program": "frc",
       "year": "2023",
-      "url": "https://workbench.grabcad.com/workbench/projects/gcfBB2uPLClIHgOQXHk5KZZOQt9lMWRc63Rhw3AEpr_Een#/space/gcBoZrE8wPFRZlAdVIxQWgGhoR9_B91CE14Riin2B_gopi",
+      "url": "https://cad.onshape.com/documents/2b6dadea9394d68eea31bae7/w/4be25253171208bd1ce117ca/e/7350c1020601ebcd4c7a8224",
       "status": "unavailable",
-      "reason": "APIRequestContext.get: getaddrinfo ENOTFOUND workbench.grabcad.com\n"
+      "reason": "Public model access returned HTTP 403"
     },
     {
       "program": "frc",
@@ -442,16 +442,16 @@
     {
       "program": "frc",
       "year": "2024",
-      "url": "http://2024cad.spectrum3847.org",
+      "url": "https://cad.onshape.com/documents/7c35c1fa63a6f3101a460578/w/1ebd54459aebecf8e5373569/e/6a1c80d9ec77d86a62e8c1ae",
       "status": "unavailable",
-      "reason": "Source does not expose a model-specific public preview"
+      "reason": "Linked CAD tab is missing or is not a renderable model"
     },
     {
       "program": "frc",
       "year": "2024",
-      "url": "https://cad.onshape.com/documents/7c35c1fa63a6f3101a460578/w/1ebd54459aebecf8e5373569/e/6a1c80d9ec77d86a62e8c1ae",
+      "url": "http://2024cad.spectrum3847.org",
       "status": "unavailable",
-      "reason": "Linked CAD tab is missing or is not a renderable model"
+      "reason": "Source does not expose a model-specific public preview"
     },
     {
       "program": "frc",
@@ -522,6 +522,13 @@
       "url": "https://github.com/Robodox-599/",
       "status": "unavailable",
       "reason": "CAD download page does not expose a model-specific public render"
+    },
+    {
+      "program": "frc",
+      "year": "2024",
+      "url": "https://anglebotics.org/onshape",
+      "status": "unavailable",
+      "reason": "APIRequestContext.get: connect ECONNREFUSED 137.184.180.146:443\n"
     },
     {
       "program": "frc",
@@ -624,16 +631,9 @@
     {
       "program": "frc",
       "year": "2024",
-      "url": "https://anglebotics.org/onshape",
+      "url": "https://cad.onshape.com/documents/bcbf24dd5a87e45bf4e7feb1/w/ffa6c81a1dfe71234cde9aca/e/e925d7cf2a2b03135bc67046",
       "status": "unavailable",
-      "reason": "APIRequestContext.get: Timeout 45000ms exceeded.\n"
-    },
-    {
-      "program": "frc",
-      "year": "2024",
-      "url": "https://grabcad.com/library/8612-2024-creshendo-full-robot-solidworks-cad-file-1",
-      "status": "unavailable",
-      "reason": "Public CAD page HTTP 403"
+      "reason": "APIRequestContext.get: read ETIMEDOUT\n"
     },
     {
       "program": "frc",
@@ -641,6 +641,13 @@
       "url": "https://cad.onshape.com/documents/86ccd0db3f8d0454b4e0be3d/w/8aa98d3e22cbbcae131a9c2f/e/e3fee9f94d2f77a6f8470a8e",
       "status": "unavailable",
       "reason": "Public model access returned HTTP 403"
+    },
+    {
+      "program": "frc",
+      "year": "2024",
+      "url": "https://grabcad.com/library/8612-2024-creshendo-full-robot-solidworks-cad-file-1",
+      "status": "unavailable",
+      "reason": "Public CAD page HTTP 403"
     },
     {
       "program": "frc",
@@ -856,6 +863,13 @@
     },
     {
       "program": "frc",
+      "year": "2025",
+      "url": "https://cad.onshape.com/documents/4c5e2ea12b5cd01cf3661d92/w/b89d262a51dc00d48009a6da/e/022b3839db0b9eb6d8878a1b?configuration=default&renderMode=0&uiState=680e5d4b93a2077c70aad2de",
+      "status": "unavailable",
+      "reason": "APIRequestContext.get: read ETIMEDOUT\n"
+    },
+    {
+      "program": "frc",
       "year": "2026",
       "url": "https://cad.onshape.com/documents/a8a1140086328023ff152d02/w/9baf713e56e1cfa434657ac7/e/b537968eef903027be940394",
       "status": "unavailable",
@@ -885,16 +899,16 @@
     {
       "program": "frc",
       "year": "2026",
-      "url": "https://cad.onshape.com/documents/f27c5f8596468dc99cf17a82",
+      "url": "https://grabcad.com/library/frc-2881-2025-competition-robot-1",
       "status": "unavailable",
-      "reason": "Source does not expose a model-specific public preview"
+      "reason": "Public CAD page HTTP 403"
     },
     {
       "program": "frc",
       "year": "2026",
-      "url": "https://grabcad.com/library/frc-2881-2025-competition-robot-1",
+      "url": "https://cad.onshape.com/documents/f27c5f8596468dc99cf17a82",
       "status": "unavailable",
-      "reason": "Public CAD page HTTP 403"
+      "reason": "Source does not expose a model-specific public preview"
     },
     {
       "program": "frc",
@@ -940,6 +954,13 @@
     },
     {
       "program": "ftc",
+      "year": "2023",
+      "url": "https://cad.onshape.com/documents/caf129466649d4d73a1cb931/w/a1cef9f47a7b0c356bb0030a/e/e3d790905dc0b6aeecf218c0?renderMode=0&uiState=6711a789067ce3720186c118",
+      "status": "unavailable",
+      "reason": "Linked tab is a field/layout or design sketch, not a robot model"
+    },
+    {
+      "program": "ftc",
       "year": "2024",
       "url": "https://cad.onshape.com/documents/5fb2d19e001ab6d2d16b4e4a/w/420b09c87a8fc1c1972f08b8/e/7c4509066a5287026858cb57?renderMode=0&uiState=66d71a3bd73c575d1b48886a",
       "status": "unavailable",
@@ -951,13 +972,6 @@
       "url": "https://cad.onshape.com/documents/d36c0553982bb46b661a7191/w/86707e0994c52149ce58e1a7/e/28c472823e4465f061b942d6?renderMode=0&uiState=66d53f7b3e38d94884c127a6",
       "status": "unavailable",
       "reason": "Linked CAD tab is missing or is not a renderable model"
-    },
-    {
-      "program": "ftc",
-      "year": "2023",
-      "url": "https://cad.onshape.com/documents/caf129466649d4d73a1cb931/w/a1cef9f47a7b0c356bb0030a/e/e3d790905dc0b6aeecf218c0?renderMode=0&uiState=6711a789067ce3720186c118",
-      "status": "unavailable",
-      "reason": "Linked tab is a field/layout or design sketch, not a robot model"
     },
     {
       "program": "ftc",
@@ -1030,15 +1044,15 @@
     },
     {
       "program": "ftc",
-      "year": "2025",
-      "url": "https://wxyz19705.xyz/downloads/2026-cad.zip",
+      "year": "2026",
+      "url": "https://wxyz19705.xyz/downloads/2027-cad.zip",
       "status": "unavailable",
       "reason": "Source does not expose a model-specific public preview"
     },
     {
       "program": "ftc",
-      "year": "2026",
-      "url": "https://wxyz19705.xyz/downloads/2027-cad.zip",
+      "year": "2025",
+      "url": "https://wxyz19705.xyz/downloads/2026-cad.zip",
       "status": "unavailable",
       "reason": "Source does not expose a model-specific public preview"
     },

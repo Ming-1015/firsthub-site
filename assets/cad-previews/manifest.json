@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T10:19:39.019397+00:00",
+  "generatedAt": "2026-12-25T10:37:16.652420+00:00",
   "entries": [
     {
       "year": "2021",
@@ -2953,15 +2953,15 @@
     },
     {
       "year": "2024",
-      "team": 2102,
-      "cad": "https://cad.onshape.com/documents/c06a4cc6ed31624c0f3d1dfb/w/615338e3e360fc19699023c1/e/c8e03202573d705078e44c19",
-      "error": "element catalogue returned HTTP 403"
-    },
-    {
-      "year": "2024",
       "team": 9312,
       "cad": "https://cad.onshape.com/documents/f8c08b4811d03faba91e8ac1/w/f977a100d492db5a37604f46/e/1df05d11a71f59dcdadbb542?renderMode=0&uiState=659e100f8c1904531f33e84e",
       "error": "element catalogue returned HTTP 404"
+    },
+    {
+      "year": "2024",
+      "team": 2102,
+      "cad": "https://cad.onshape.com/documents/c06a4cc6ed31624c0f3d1dfb/w/615338e3e360fc19699023c1/e/c8e03202573d705078e44c19",
+      "error": "element catalogue returned HTTP 403"
     },
     {
       "year": "2024",
@@ -3019,15 +3019,15 @@
     },
     {
       "year": "2025",
-      "team": 3128,
-      "cad": "https://cad.onshape.com/documents/00ea27a90cec75eb80e2ea96/w/0107499ee3efe69934cc9f5d/e/a4703719d315ae179b4492ec",
-      "error": "element catalogue returned HTTP 403"
-    },
-    {
-      "year": "2025",
       "team": 5987,
       "cad": "https://cad.onshape.com/documents/3872562361eef3fa28b83e84/w/7b238e20915affe58e64da2a/e/1dd6858929f0dacad2928c6b",
       "error": "linked Onshape document contains feature tests, not a robot"
+    },
+    {
+      "year": "2025",
+      "team": 3128,
+      "cad": "https://cad.onshape.com/documents/00ea27a90cec75eb80e2ea96/w/0107499ee3efe69934cc9f5d/e/a4703719d315ae179b4492ec",
+      "error": "element catalogue returned HTTP 403"
     },
     {
       "year": "2025",
@@ -3075,6 +3075,12 @@
       "year": "2025",
       "team": 1559,
       "cad": "https://cad.onshape.com/documents/540be85a4d2385fb6d1e0525/w/4b1040f8f2e83009145cf54c/e/21b9c766e479305ae04ec6b4?configuration=List_7MTqPkDlmgKl36%253Dmk5i%253BList_izn2Vkam75av15%253DKraken_X44&renderMode=0&uiState=6946cbb3d3fcd00f9b73a3ac",
+      "error": "element catalogue returned HTTP 403"
+    },
+    {
+      "year": "2025",
+      "team": 2423,
+      "cad": "https://cad.onshape.com/documents/42cd5bb2277b762ed1d60d53/w/64d9756f120a33c7575fd59a/e/d23c2f0a5c972777845d5290?renderMode=0&uiState=696162381daa77607ba3201e",
       "error": "element catalogue returned HTTP 403"
     }
   ]
