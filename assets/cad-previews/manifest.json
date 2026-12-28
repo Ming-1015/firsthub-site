@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T10:37:16.652420+00:00",
+  "generatedAt": "2026-12-28T11:42:56.999416+00:00",
   "entries": [
     {
       "year": "2021",
@@ -2953,15 +2953,15 @@
     },
     {
       "year": "2024",
-      "team": 9312,
-      "cad": "https://cad.onshape.com/documents/f8c08b4811d03faba91e8ac1/w/f977a100d492db5a37604f46/e/1df05d11a71f59dcdadbb542?renderMode=0&uiState=659e100f8c1904531f33e84e",
-      "error": "element catalogue returned HTTP 404"
-    },
-    {
-      "year": "2024",
       "team": 2102,
       "cad": "https://cad.onshape.com/documents/c06a4cc6ed31624c0f3d1dfb/w/615338e3e360fc19699023c1/e/c8e03202573d705078e44c19",
       "error": "element catalogue returned HTTP 403"
+    },
+    {
+      "year": "2024",
+      "team": 9312,
+      "cad": "https://cad.onshape.com/documents/f8c08b4811d03faba91e8ac1/w/f977a100d492db5a37604f46/e/1df05d11a71f59dcdadbb542?renderMode=0&uiState=659e100f8c1904531f33e84e",
+      "error": "element catalogue returned HTTP 404"
     },
     {
       "year": "2024",
