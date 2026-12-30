@@ -9,6 +9,7 @@ on:
     paths:
       - '.github/workflows/refresh-team-resources.yml'
       - 'scripts/refresh_firsthub.py'
+      - 'CadMentor/**'
 
 permissions:
   contents: write
@@ -37,7 +38,10 @@ jobs:
       - name: Check 72-hour interval
         id: interval
         run: |
-          if [[ '${{ github.event_name }}' == 'schedule' ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == 'push' ]] && git diff --quiet '${{ github.event.before }}' "$GITHUB_SHA" -- scripts/refresh_firsthub.py && ! git diff --quiet '${{ github.event.before }}' "$GITHUB_SHA" -- CadMentor/; then
+            # Publish the static lab without running the full data collection.
+            echo 'due=site' >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_EVENT_NAME" == 'schedule' ]]; then
             echo "due=$(python scripts/refresh_firsthub.py --check-due)" >> "$GITHUB_OUTPUT"
           else
             echo 'due=true' >> "$GITHUB_OUTPUT"
@@ -69,22 +73,24 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Configure Pages
-        if: steps.interval.outputs.due == 'true'
+        if: steps.interval.outputs.due == 'true' || steps.interval.outputs.due == 'site'
         uses: actions/configure-pages@v5
       - name: Stage public site
-        if: steps.interval.outputs.due == 'true'
+        if: steps.interval.outputs.due == 'true' || steps.interval.outputs.due == 'site'
         run: |
           mkdir "$RUNNER_TEMP/firsthub-site"
           cp -r assets data en zh index.html CNAME robots.txt sitemap.xml og-cover.png team-5449-logo-transparent.png "$RUNNER_TEMP/firsthub-site/"
+          mkdir "$RUNNER_TEMP/firsthub-site/CadMentor"
+          cp CadMentor/index.html "$RUNNER_TEMP/firsthub-site/CadMentor/"
           for file in google*.html; do
             if [[ -f "$file" ]]; then cp "$file" "$RUNNER_TEMP/firsthub-site/"; fi
           done
       - name: Upload Pages site
-        if: steps.interval.outputs.due == 'true'
+        if: steps.interval.outputs.due == 'true' || steps.interval.outputs.due == 'site'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/firsthub-site
       - name: Deploy Pages
         id: deployment
-        if: steps.interval.outputs.due == 'true'
+        if: steps.interval.outputs.due == 'true' || steps.interval.outputs.due == 'site'
         uses: actions/deploy-pages@v4

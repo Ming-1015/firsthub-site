@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="从一张草图到一台机器人。在 Cat Matter 试做 CAD 练习、检查螺丝装配，观察真实机器人设计。">
+<meta name="robots" content="noindex,nofollow">
+<title>Cat Matter · 机器人设计工坊</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#284ae9;--ink:#111c35;--gray:#536079;--hair:#dfe4ef;--ice:#f4f7fd;font:16px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#fbfcff}
+body,h1,h2,h3,p,figure{margin:0}button,a,input{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button{color:inherit;background:white;border:1px solid var(--hair);padding:9px 16px;border-radius:10px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #89adff;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1180px,90%);margin:auto}
+header{border-bottom:1px solid var(--hair);background:white}
+.row,.brand,nav,.actions,.tag,.sub,.tune,.heading,footer,.badge,.cta,.icon{display:flex;align-items:center}
+.row,.sub,.heading,footer{justify-content:space-between}
+.row{height:78px;gap:24px}
+.brand{gap:10px;font-weight:750;letter-spacing:-1.15px;font-size:24px;white-space:nowrap}
+.brand svg{color:var(--blue)}
+nav{height:100%;gap:clamp(20px,3vw,42px)}
+nav a{display:grid;align-items:center;font-size:15px;font-weight:550;height:100%;color:#505d73;position:relative}
+nav a[aria-current=page],nav a:hover,.link,summary:hover{color:var(--blue)}
+nav a[aria-current=page]:after{content:'';position:absolute;bottom:-1px;height:3px;width:24px;background:var(--blue);border-radius:3px;left:calc(50% - 12px)}
+.badge{gap:9px;font-size:14px;color:#263b60;font-weight:600;padding:9px 14px}
+.badge:hover,.cta:hover{border-color:#90a5e5;background:#edf2ff}
+svg{display:block}button svg,.cta svg,.jump{width:19px;height:19px}
+.hero{display:grid;grid-template-columns:44% 56%;align-items:center;padding:44px 0 40px;gap:0}
+.tag{gap:10px;color:var(--blue);font-size:13px;font-weight:650;letter-spacing:1.4px}
+.tag:before{content:'';width:22px;height:2px;background:currentColor}
+h1{font-size:clamp(40px,4.7vw,68px);line-height:1.2;letter-spacing:-2.2px;margin:20px 0 18px;font-weight:760}
+h1 span{color:var(--blue)}
+.copy>p{font-size:17px;line-height:1.9;max-width:405px;color:var(--gray);padding-right:18px}
+.actions{margin-top:29px;gap:12px;flex-wrap:wrap}
+.cta{gap:13px;font-weight:600;padding:13px 22px;background:white;border:1px solid #d1d9e9;border-radius:11px;font-size:15px}
+.mainbtn{color:white;background:var(--blue);border-color:var(--blue);box-shadow:0 5px 15px #284ae921}
+.mainbtn:hover{background:#193bcf;border-color:#193bcf}
+.drawing{position:relative;border:1px solid #dfe6f5;border-radius:24px;background:radial-gradient(ellipse at 50% 55%,#fff9,transparent 65%),radial-gradient(#c8d5f2 .9px,transparent 1px) 0 0/18px 18px,#f0f5ff;overflow:hidden}
+#arm{width:100%;height:auto;max-height:385px;touch-action:pan-y;user-select:none}
+.figlabel{position:absolute;top:20px;left:22px;color:#4e6896;letter-spacing:1px;font:600 12px/1.5 Consolas,monospace}
+.figlabel b{display:block;color:#1d3869;font:600 15px/1.8 "Microsoft YaHei",sans-serif;letter-spacing:.4px}
+.tune{gap:14px;background:#ffffffed;border:1px solid #d9e2fa;border-radius:12px;margin:0 18px 17px;padding:11px 16px;font-size:14px;font-weight:550}
+.tune input{flex:1;min-width:28px;accent-color:var(--blue);margin:0}.tune output{color:var(--blue);font:650 16px Consolas,monospace;min-width:39px;text-align:right}
+.tune button{border:none;color:#566a92;padding:3px}
+.heading{gap:15px;margin:0 0 16px}
+h2{font-size:24px;line-height:1.45;letter-spacing:-.55px}
+.heading span,footer{font-size:13px;color:#65738c}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tile{padding:23px 24px 25px;border-radius:18px;background:white;border:1px solid var(--hair);transition:transform .2s,box-shadow .2s}
+.tile:hover{box-shadow:0 12px 32px #233c8012;transform:translateY(-3px);border-color:#cdd9f6}
+.icon{width:46px;height:46px;justify-content:center;color:#284ae9;background:#eaf0ff;border-radius:13px}
+.tile:nth-child(2) .icon{color:#007c72;background:#dcf7f0}
+.tile:nth-child(3) .icon{color:#ac5618;background:#fff0db}
+.jump{color:#63708b}.tile h3{margin:14px 0 6px;font-size:19px}
+.tile p,.body,.desc{color:var(--gray);font-size:15px}
+footer{gap:18px;flex-wrap:wrap;margin-top:48px;padding:20px 0 28px;border-top:1px solid var(--hair)}
+footer a:hover,.body a:hover{text-decoration:underline}
+.page{padding:34px 0 0}
+.page>h2{font-size:29px;margin-bottom:8px}
+.page>.desc{margin-bottom:22px}
+.lesson,iframe,.lab{border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:white}
+.lesson{margin:10px 0}.lesson summary{cursor:pointer;padding:16px 22px;font-weight:600}
+.lesson summary span{color:#4960c1;margin:0 15px 0 9px;font:600 15px monospace}
+.lesson[open] summary{border-bottom:1px solid #e6ebf5}.body{padding:16px 24px 20px}.body ol{padding-left:24px}.body li{margin-bottom:8px}
+.body a{color:var(--blue);display:inline-block;margin-top:18px}.body strong{color:#192d57}
+iframe{width:100%;display:block;height:80vh;min-height:510px}
+#learn{max-width:920px;margin:auto}
+#lab{padding-top:24px}
+@media(max-width:940px){.hero{grid-template-columns:46% 54%;padding:36px 0}.tile{padding:18px}.cta{padding:11px 15px}.copy>p{font-size:15px}.row{gap:12px}.badge{padding:8px}.tune{gap:8px;font-size:13px;padding:9px 10px}.cards{gap:11px}}
+@media(max-width:760px){.wrap{width:92%}.row{height:auto;flex-wrap:wrap;gap:4px;padding-top:12px}.brand{font-size:21px}nav{order:3;width:100%;height:48px;justify-content:space-between;gap:0}nav a{font-size:14px;padding:0 3px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:26px;padding:26px 0}.cards{grid-template-columns:1fr}.tile{position:relative;padding:18px 40px 18px 75px}.tile h3{margin:0 0 4px;font-size:17px}.tile p{font-size:14px}.icon{position:absolute;top:18px;left:15px}.jump{position:absolute;top:23px;right:14px}.actions{margin-top:18px}.copy>p{max-width:520px;padding:0}.figlabel{top:12px;left:14px;font-size:10px}.figlabel b{font-size:12px}h1{font-size:clamp(35px,9.6vw,49px);margin:10px 0 14px;letter-spacing:-1.15px}.tag{font-size:11px}.tune{margin:0 10px 10px}.heading h2{font-size:21px}.heading span{display:none}.page{padding-top:22px}footer{margin-top:28px}.body{padding:14px 15px 18px}.lesson summary{padding:14px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<header><div class="wrap row">
+<a class="brand" href="#home"><svg aria-hidden="true" width="35" height="38" viewBox="0 0 36 38"><path d="M18 1 34 10 27 14 18 9 9 14V24L18 29 27 24 34 28 18 37 2 28V10Z" fill="currentColor"/><path d="M12 16 18 12 24 16V23L18 26 12 23Z" fill="#7c99ff"/><path d="M18 19 24 16V23L18 26Z" fill="#142dbd"/></svg>Cat Matter</a>
+<nav aria-label="主导航"><a href="#home">首页</a><a href="#learn">CAD 课堂</a><a href="#lab">装配实验</a><a href="#review">整车案例</a></nav>
+<a class="badge" href="#learn" id="continue"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M6 4h12v17l-6-4-6 4Z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg><span>我的练习</span></a>
+</div></header>
+<main class="wrap">
+<section id="home">
+<div class="hero">
+<div class="copy">
+<div class="tag">CAD MENTOR　/　机器人设计工坊</div>
+<h1>从一张草图，<br><span>到一台机器人。</span></h1>
+<p>学画第一个零件，动手检查装配，再看看真实比赛里的机器人是怎么改出来的。</p>
+<div class="actions"><a class="cta mainbtn" href="#learn">从草图开始 <svg><use href="#arrow"/></svg></a><a class="cta" href="#lab">试试换电机</a></div>
+</div>
+<figure class="drawing">
+<div class="figlabel">FIG. 01<b>机械臂的工作范围</b></div>
+<svg id="arm" viewBox="0 0 600 370" role="img" aria-label="两段机械臂和夹爪，拖动下方关节角度查看夹爪可以到达的位置"></svg>
+<div class="tune"><label for="angle">转动肘关节</label><input type="range" min="-18" max="44" step="1" value="15" id="angle"><output for="angle" id="read">15°</output><button id="zero" title="恢复初始角度" aria-label="恢复初始角度"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></button></div>
+</figure>
+</div>
+<div class="heading"><h2>挑一个任务试试</h2><span>无需注册，打开就能练习</span></div>
+<div class="cards">
+<a href="#learn" class="tile"><div class="sub"><div class="icon"><svg width="26" height="26" viewBox="0 0 28 28"><path d="M12 5H4v19h19v-8M10 18l1-5L22 2l4 4-11 11ZM19 5l4 4" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round"/></svg></div><svg class="jump"><use href="#out"/></svg></div><h3>画一块双孔底板</h3><p>跟着 8 节动手课，从约束草图开始，一步步完成零件和装配。</p></a>
+<a href="#lab" class="tile"><div class="sub"><div class="icon"><svg width="27" height="27" viewBox="0 0 28 28"><path d="M22 4a7 7 0 0 0-10 8L3 21a3 3 0 0 0 4 4l9-9A7 7 0 0 0 25 7l-5 5-4-4Z" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round"/></svg></div><svg class="jump"><use href="#out"/></svg></div><h3>不拆支架，能换电机吗？</h3><p>试着抽出一颗螺丝，看看换个安装顺序，维修时还会不会卡住。</p></a>
+<a href="#review" class="tile"><div class="sub"><div class="icon"><svg width="27" height="27" viewBox="0 0 28 28"><path d="M3 9 14 3l11 6-11 6ZM3 14l11 6 11-6M3 19l11 6 11-6" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round"/></svg></div><svg class="jump"><use href="#out"/></svg></div><h3>复盘一台 FTC 机器人</h3><p>移动一个锁紧环，为什么一处干涉减小了，另外两处反而变大？</p></a>
+</div>
+</section>
+<section class="page" id="lab" hidden><div class="lab"><motor-access-lab lesson></motor-access-lab></div></section>
+<section class="page" id="learn" hidden><h2>CAD 动手课</h2><p class="desc">在 Onshape 中跟着操作。第 5、6 课需要自备底板、轴和带轮模型。第 8 课可以直接在这里做。</p><details class="lesson" open>
+    <summary><span>01</span>草图与约束</summary>
+    <div class="body"><p>尺寸表达设计意图，几何约束决定哪些关系始终保持。</p><ol><li>在 Top 平面新建 Sketch，从原点画中心矩形，标注 100 × 40 mm。</li><li>画两个 Ø8 mm 圆，圆心放在水平中心线上，关于原点对称，中心距 70 mm。</li><li>逐个拖动，观察剩余自由度。若已有对称和中心距，避免重复定位。</li></ol>
+    <p><strong>动手试试　</strong>把中心距改成 60 mm。记录左右边距的变化，附上草图截图。</p>
+    <a href="https://cad.onshape.com/help/Content/constraints.htm" target="_blank" rel="noopener noreferrer">Onshape 操作说明 ↗</a>　</div></details><details class="lesson" >
+    <summary><span>02</span>拉伸、切除与圆角</summary>
+    <div class="body"><p>体积由截面和深度决定。先看预览中保留了哪些区域。</p><ol><li>选择带双孔的矩形区域，以 Extrude → New 建 4 mm 厚底板。</li><li>若孔尚未形成，在板面画两圆，用 Remove → Through all 切穿目标板。</li><li>给四条竖向外边加 3 mm 圆角，查看底面确认孔已打通。</li></ol>
+    <p><strong>动手试试　</strong>把板厚改成 6 mm，检查两个孔是否仍贯穿。再用旋转特征尝试做轴套。</p>
+    <a href="https://cad.onshape.com/help/Content/extrude.htm" target="_blank" rel="noopener noreferrer">Onshape 操作说明 ↗</a>　</div></details><details class="lesson" >
+    <summary><span>03</span>阵列与镜像</summary>
+    <div class="body"><p>先定义一个可靠的特征，再复用它的位置关系。</p><ol><li>在试板上切一个 Ø4 mm 孔。</li><li>用 Linear pattern 选择 Feature，指定孔和长边方向，间距 16 mm，总数 4。</li><li>测首尾中心距，再用镜像平面生成对侧孔排。</li></ol>
+    <p><strong>动手试试　</strong>改成五孔，记录首尾距离和你对阵列方向的选择。</p>
+    <a href="https://cad.onshape.com/help/Content/linearpattern.htm" target="_blank" rel="noopener noreferrer">Onshape 操作说明 ↗</a>　</div></details><details class="lesson" >
+    <summary><span>04</span>参数驱动与配置</summary>
+    <div class="body"><p>把会一起变化的尺寸写成可以复用的关系。</p><ol><li>在使用尺寸的草图之前创建长度变量 pitch，值为 16 mm。</li><li>用 #pitch 驱动孔距，用 3 * #pitch + 20 mm 控制四孔板长度。</li><li>把变量改成 20 mm，检查边距。尝试用配置表保存两种规格。</li></ol>
+    <p><strong>动手试试　</strong>记录两版板长及孔距，解释公式里的 20 mm。</p>
+    <a href="https://cad.onshape.com/help/Content/variable.htm" target="_blank" rel="noopener noreferrer">Onshape 操作说明 ↗</a>　</div></details><details class="lesson" >
+    <summary><span>05</span>装配与自由度</summary>
+    <div class="body"><p>独立说明允许的运动，再选择配合。</p><ol><li>在 Assembly 插入底板和两个带轮，固定底板。若已成组，先确认轮能独立移动。</li><li>选择 Revolute，分别选轮孔与轴的同轴配合连接器，调整朝向和轴向偏移。</li><li>两个轮各配合一次，分别拖动，观察能否转动和轴向窜动。</li></ol>
+    <p><strong>动手试试　</strong>给每个轮写一句允许的运动，记录拖动结果。检查有没有额外固定。</p>
+    <a href="https://cad.onshape.com/help/Content/Assembly/revolute_mate.htm" target="_blank" rel="noopener noreferrer">Onshape 操作说明 ↗</a>　</div></details><details class="lesson" >
+    <summary><span>06</span>齿轮与同步带联动</summary>
+    <div class="body"><p>用实际转数核对传动关系，先标出主动端。</p><ol><li>从两只可独立转动的轮开始，确认主动轮和从动轮各有旋转自由度。</li><li>在 Gear relation 中选择两个已有配合，按选择顺序设比值并检查方向。</li><li>以 20 齿驱动 40 齿为例，转动主动轮两圈，记录输出。再尝试 1∶1。</li></ol>
+    <p><strong>动手试试　</strong>记录两组转数和转向，解释为什么只有一组符合齿数。再去机械审查核对。</p>
+    <a href="https://cad.onshape.com/help/Content/materelation-gear.htm" target="_blank" rel="noopener noreferrer">Onshape 操作说明 ↗</a>　</div></details><details class="lesson" >
+    <summary><span>07</span>工程图与可制造性</summary>
+    <div class="body"><p>把装配依赖的尺寸和基准交给加工者。</p><ol><li>从底板创建 Drawing，放置俯视和侧视图。</li><li>标注厚度、孔径、两孔位置及定位基准，避免同一尺寸重复驱动。</li><li>写出加工方法与配合需求。由零件图纸和工艺能力确定公差。</li></ol>
+    <p><strong>动手试试　</strong>让同学只看图纸指出两个孔的位置，记录还缺的尺寸。</p>
+    <a href="https://cad.onshape.com/help/Content/drawings.htm" target="_blank" rel="noopener noreferrer">Onshape 操作说明 ↗</a>　</div></details><details class="lesson" >
+    <summary><span>08</span>整机审查与迭代</summary>
+    <div class="body"><p>从装好的结构倒推它需要怎样安装和拆卸。</p><ol><li>打开本站的换电机练习，先判断能否抽出螺丝。</li><li>试试先装电机，回看维修复查的结果。</li><li>保留挡件，只改变 B，找到螺丝头刚好贴边的位置。</li></ol>
+    <p><strong>动手试试　</strong>比较更换装配顺序和调整尺寸两种方案，哪一种能让维修更方便？</p>
+    <a href="https://cad.onshape.com/help/Content/View/interference_detection.htm" target="_blank" rel="noopener noreferrer">Onshape 操作说明 ↗</a>　<a href="#lab">去换电机练习 →</a></div></details></section>
+<section class="page" id="review" hidden><h2>一台 FTC 机器人的装配复盘</h2><p class="desc">看两次检查的结果。要是只能改一个位置，你会先动哪个零件？</p><iframe title="机器人整车静态干涉审查" sandbox="allow-scripts" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;robots&quot; content=&quot;noindex,nofollow,noarchive&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; connect-src &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;机器人整车机械审查报告 · CAD Mentor&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+:root{--ink:#102e2a;--sub:#496760;--line:#d4e1dc;--green:#006d58;--paper:#f5f8f5;--gold:#ffcb76}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 &quot;Segoe UI&quot;,&quot;PingFang SC&quot;,&quot;Microsoft YaHei&quot;,sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{width:min(1088px,91%);margin:auto}
+nav,nav b,.controls,.metrics,summary,.tag{display:flex;align-items:center}
+nav,summary,.controls{justify-content:space-between}
+nav{padding:21px 0}nav b{font-size:20px;gap:9px;letter-spacing:-.6px}
+button,select{font:inherit;font-size:15px;color:inherit;border:1px solid var(--line);border-radius:8px;background:white;padding:7px 14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d39228;outline-offset:4px}
+.tag{font-size:14px;color:var(--sub);gap:10px}
+header{background:#103c34;color:white;display:grid;grid-template-columns:1.4fr 1fr;border-radius:20px;align-items:center;overflow:hidden}
+.intro{padding:44px 0 42px 44px}
+.kicker,h2 small,figcaption,footer{font-size:14px;letter-spacing:1px}
+.kicker{color:#a9ddca;font-weight:600}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(30px,4vw,44px);line-height:1.27;letter-spacing:-1px;margin:14px 0 18px}
+.intro p{color:#d6e9e3;max-width:34em;font-size:17px}
+.intro strong{color:var(--gold)}
+figure{padding:12px 15px 18px;position:relative;text-align:center;background:radial-gradient(#78b9a722 1px,transparent 1.3px) 0 0 / 17px 17px}
+figure svg{width:100%;display:block;max-height:235px}
+figcaption{color:#c1ddd4;letter-spacing:0}
+.metrics{margin-top:22px;gap:32px;flex-wrap:wrap}
+.metrics span{font-size:14px;line-height:1.5;color:#c1ddd4}
+.metrics b{display:block;color:white;font-size:29px;letter-spacing:-.6px}
+section{margin:36px 0}h2{display:flex;gap:14px;align-items:baseline;margin:0 0 12px;line-height:1.45;font-size:25px}h2 small{color:var(--green);font-family:monospace;font-size:18px}
+h3{font-size:18px;line-height:1.6;margin-bottom:7px}p{color:var(--sub)}p+p{margin-top:10px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:24px 28px;margin-top:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--sub);margin-bottom:14px}
+.legend span::before{content:&quot;&quot;;display:inline-block;width:11px;height:11px;border-radius:3px;background:#b4c8c2;margin-right:7px}
+.legend span+span::before{background:var(--green)}
+.chart{display:grid;grid-template-columns:132px 1fr;align-items:center;gap:4px 8px;margin-top:16px}
+.chart&gt;b{grid-row:span 2;font-size:16px}
+.bar{display:grid;grid-template-columns:1fr 65px;gap:10px;align-items:center;text-align:right;font-size:15px;line-height:1.4}
+.bar i{display:block;height:12px;border-radius:0 3px 3px 0;background:#b4c8c2}
+.bar+.bar i{background:var(--green)}
+.note{background:#e9f4ee;padding:18px 22px;border-radius:10px;margin-top:20px;color:#254d42}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:right;padding:11px 8px;border-bottom:1px solid #e2ebe6}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-size:14px;color:var(--sub);font-weight:600}
+tr:last-child td{border:0}
+td:last-child,th:last-child{padding-right:0}
+summary{list-style:none;font-weight:650;cursor:pointer;gap:15px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:&quot;＋&quot;;color:var(--green);font-size:20px}
+details[open]&gt;summary:after{content:&quot;−&quot;}
+details[open]&gt;summary{margin-bottom:16px}
+details.panel{padding-top:16px;padding-bottom:16px}
+.controls{gap:10px;flex-wrap:wrap;margin:15px 0}
+.controls div{display:flex;gap:8px}
+button:disabled{color:#84928f;cursor:default}
+footer{border-top:1px solid var(--line);padding:22px 0 38px;letter-spacing:0;color:var(--sub)}
+@media(max-width:800px){
+header,.grid{grid-template-columns:1fr}.intro{padding:27px 24px 10px}.metrics{justify-content:space-between;gap:12px}.metrics b{font-size:24px}.metrics span{font-size:14px}figure svg{height:188px}.grid{gap:24px}.panel{padding:18px 16px}h2{font-size:21px;gap:9px}nav{padding:14px 0}nav b{font-size:17px}.tag{font-size:14px}.tag button{display:none}section{margin:26px 0}table{font-size:15px}th,td{padding:9px 3px}.chart{grid-template-columns:110px 1fr}.chart&gt;b{font-size:15px}.bar{grid-template-columns:1fr 55px;font-size:14px;gap:4px}.intro p{font-size:16px}.note{padding:14px}h1{font-size:clamp(24px,6.8vw,35px)}.controls button{padding:6px 10px}}
+@media print{body{background:white;font-size:11pt}nav button,.controls{display:none}header,.bar i{print-color-adjust:exact}main,nav,footer{width:100%}section,.panel,tr{break-inside:avoid}section:has(#log),#log{break-inside:auto}header,.grid{grid-template-columns:1fr 1fr}.intro{padding:20px}h1{font-size:24px}.metrics{gap:8px}section{margin:14px 0}.panel{padding:14px}#log:not([open]){display:none}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;nav&gt;&lt;b&gt;&lt;svg width=&quot;29&quot; height=&quot;32&quot; viewBox=&quot;0 0 30 33&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fill=&quot;#006d58&quot; d=&quot;M15 0 29 8v17l-14 8-14-8V8z&quot;/&gt;&lt;path fill=&quot;none&quot; stroke=&quot;#dbfff1&quot; stroke-width=&quot;2&quot; d=&quot;m7 12 8-4 8 4v9l-8 4-8-4z m0 0 8 4 8-4m-8 4v9&quot;/&gt;&lt;/svg&gt;CAD Mentor&lt;/b&gt;&lt;div class=&quot;tag&quot;&gt;脱敏公开版&lt;button onclick=&quot;window.print()&quot;&gt;打印报告&lt;/button&gt;&lt;/div&gt;&lt;/nav&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;div class=&quot;intro&quot;&gt;&lt;div class=&quot;kicker&quot;&gt;机械审查实测　/　样车 01&lt;/div&gt;
+&lt;h1&gt;机器人整车静态干涉审查&lt;/h1&gt;
+&lt;p&gt;优先复查进球机构的锁紧环。它的外圆轴线与长轴相距 &lt;strong&gt;2.021 mm&lt;/strong&gt;。将两轴线对齐后，锁紧环与长轴的重叠减少了约 81%，与相邻两件的重叠却增加了。&lt;/p&gt;
+&lt;div class=&quot;metrics&quot;&gt;&lt;span&gt;&lt;b&gt;845&lt;/b&gt;零件实例&lt;/span&gt;&lt;span&gt;&lt;b&gt;2,683&lt;/b&gt;分组求交对数&lt;/span&gt;&lt;span&gt;&lt;b&gt;165&lt;/b&gt;超阈值对数&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;figure&gt;&lt;svg viewBox=&quot;0 0 385 228&quot; role=&quot;img&quot; aria-label=&quot;从轴端看，锁紧环中心偏离长轴中心。偏移量经过放大。&quot;&gt;
+&lt;defs&gt;&lt;pattern id=&quot;h&quot; width=&quot;7&quot; height=&quot;7&quot; patternUnits=&quot;userSpaceOnUse&quot; patternTransform=&quot;rotate(45)&quot;&gt;&lt;path d=&quot;M0 0v7&quot; stroke=&quot;#87c9b4&quot; stroke-width=&quot;2&quot;/&gt;&lt;/pattern&gt;&lt;/defs&gt;
+&lt;g stroke=&quot;#91d6bf&quot; fill=&quot;none&quot; stroke-width=&quot;1.4&quot;&gt;&lt;circle cx=&quot;158&quot; cy=&quot;106&quot; r=&quot;91&quot;/&gt;&lt;circle cx=&quot;158&quot; cy=&quot;106&quot; r=&quot;76&quot; stroke-dasharray=&quot;6 5&quot;/&gt;&lt;circle cx=&quot;158&quot; cy=&quot;106&quot; r=&quot;61&quot;/&gt;&lt;path stroke-width=&quot;28&quot; stroke=&quot;url(#h)&quot; d=&quot;M158 30a76 76 0 1 0 .01 0&quot;/&gt;&lt;path stroke-dasharray=&quot;6 5&quot; d=&quot;M158 4v209M50 106h215&quot;/&gt;&lt;circle cx=&quot;132&quot; cy=&quot;128&quot; r=&quot;38&quot; fill=&quot;#317663&quot; fill-opacity=&quot;.68&quot;/&gt;&lt;path d=&quot;M84 128h96M132 80v96&quot; stroke-dasharray=&quot;4 4&quot; stroke=&quot;#d4f7eb&quot;/&gt;&lt;path d=&quot;m158 106 99-59h32M132 128l110 52h42&quot;/&gt;&lt;path stroke=&quot;#ffcb76&quot; stroke-width=&quot;3&quot; d=&quot;m132 128 26-22&quot;/&gt;&lt;/g&gt;
+&lt;g fill=&quot;#ffcb76&quot;&gt;&lt;circle cx=&quot;132&quot; cy=&quot;128&quot; r=&quot;4&quot;/&gt;&lt;circle cx=&quot;158&quot; cy=&quot;106&quot; r=&quot;4&quot;/&gt;&lt;/g&gt;
+&lt;g font-size=&quot;15&quot; fill=&quot;#e0f5ed&quot;&gt;&lt;text x=&quot;292&quot; y=&quot;52&quot;&gt;锁紧环中心&lt;/text&gt;&lt;text x=&quot;287&quot; y=&quot;185&quot;&gt;长轴中心&lt;/text&gt;&lt;text x=&quot;260&quot; y=&quot;119&quot; font-size=&quot;19&quot; fill=&quot;#ffcb76&quot; font-weight=&quot;600&quot;&gt;2.021 mm&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;
+&lt;figcaption&gt;轴端示意图 · 偏移量已放大&lt;/figcaption&gt;&lt;/figure&gt;&lt;/header&gt;
+&lt;section&gt;&lt;h2&gt;&lt;small&gt;01&lt;/small&gt;只移动锁紧环，会发生什么？&lt;/h2&gt;
+&lt;p&gt;从同一次整车导出中取出四个实体。A 保留原位置，B 仅平移锁紧环使其外圆与长轴同轴，保持轴向位置和转角不变。两次都检查了全部 6 对，其中各有 5 对的交集体积超过 0.001 mm³。&lt;/p&gt;
+&lt;div class=&quot;panel&quot;&gt;
+&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;h3&gt;锁紧环与相邻零件的交集体积&lt;/h3&gt;
+&lt;div class=&quot;legend&quot;&gt;&lt;span&gt;A　原位&lt;/span&gt;&lt;span&gt;B　对中后&lt;/span&gt;单位 mm³&lt;/div&gt;
+&lt;div class=&quot;chart&quot;&gt;&lt;b&gt;锁紧环×长轴&lt;/b&gt;&lt;div class=&quot;bar&quot;&gt;&lt;i style=&quot;width:100%&quot;&gt;&lt;/i&gt;132.312&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;i style=&quot;width:19.04%&quot;&gt;&lt;/i&gt;25.194&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;chart&quot;&gt;&lt;b&gt;锁紧环×环形件&lt;/b&gt;&lt;div class=&quot;bar&quot;&gt;&lt;i style=&quot;width:43.06%&quot;&gt;&lt;/i&gt;56.971&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;i style=&quot;width:59.40%&quot;&gt;&lt;/i&gt;78.589&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;chart&quot;&gt;&lt;b&gt;锁紧环×轴承&lt;/b&gt;&lt;div class=&quot;bar&quot;&gt;&lt;i style=&quot;width:27.94%&quot;&gt;&lt;/i&gt;36.964&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;i style=&quot;width:38.71%&quot;&gt;&lt;/i&gt;51.217&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;div&gt;&lt;h3&gt;为什么对中还不够？&lt;/h3&gt;&lt;p&gt;对中只改变了锁紧环在轴截面上的位置。沿轴看，若锁紧环、环形件和轴承必须依次排开，且不能互相嵌套，仍缺约 &lt;b&gt;2.8 mm&lt;/b&gt; 的空间。&lt;/p&gt;
+&lt;p&gt;先在原装配中确认环形件是否保留、轴承法兰的朝向，再用剖视图核对轴孔轮廓和紧定螺钉。修改后，重新测量所有相邻零件。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;note&quot;&gt;&lt;b&gt;结论边界&lt;/b&gt;　对中后的模型只用于对照。现有数据能定位需要复查的位置，还无法确定实物能否装入或运行。&lt;/div&gt;
+&lt;/div&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;&lt;small&gt;02&lt;/small&gt;整车检查覆盖了多少？&lt;/h2&gt;
+&lt;p&gt;整车 STEP 超过原版网页上传限制。本地直接运行原版解析器耗时约 966 秒，超过网页的 180 秒时限。907 条实体记录共有 410,871 种两两组合，原版整车审查完成了 &lt;b&gt;0 对&lt;/b&gt;求交，因而无法排除干涉。&lt;/p&gt;
+&lt;div class=&quot;panel&quot;&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;h3&gt;额外分组计算&lt;/h3&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;处理方式&lt;/th&gt;&lt;th&gt;实体对数&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;包围盒分离或仅接触&lt;/td&gt;&lt;td&gt;406,505&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;几何无效等原因跳过&lt;/td&gt;&lt;td&gt;923&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;超过面数限制&lt;/td&gt;&lt;td&gt;760&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;b&gt;完成实体求交&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;2,683&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;div&gt;&lt;h3&gt;如何理解 165 对重叠？&lt;/h3&gt;
+&lt;p&gt;额外脚本保留整车中的相对位置，先按包围盒筛选，再对候选实体逐对求交。2,683 对中有 165 对的交集体积超过 0.001 mm³。同一处设计问题可能涉及多对零件，压配合、弹性件和简化建模也可能产生重叠。&lt;/p&gt;
+&lt;p&gt;另有 11 个零件定义缺少有效实体记录，涉及 34 个实例。需核对导出质量。跳过的组合仍待检查。&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;details class=&quot;panel&quot;&gt;&lt;summary&gt;查看原版网页对子装配的复测&lt;/summary&gt;
+&lt;p&gt;原版要求 2 至 20 个实体，累计不超过 900 个面。将整车拆成子装配后，部分组件仍超过限制。&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;子装配&lt;/th&gt;&lt;th&gt;实体数&lt;/th&gt;&lt;th&gt;已查 / 总对数&lt;/th&gt;&lt;th&gt;结果&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;飞轮&lt;/td&gt;&lt;td&gt;7&lt;/td&gt;&lt;td&gt;0 / 21&lt;/td&gt;&lt;td&gt;面数超限&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;二级轮组&lt;/td&gt;&lt;td&gt;28&lt;/td&gt;&lt;td&gt;0 / 378&lt;/td&gt;&lt;td&gt;实体数超限&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;进球轮组&lt;/td&gt;&lt;td&gt;36&lt;/td&gt;&lt;td&gt;0 / 630&lt;/td&gt;&lt;td&gt;实体数超限&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;轮与轮毂&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;1 / 1&lt;/td&gt;&lt;td&gt;未超阈值&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/details&gt;
+&lt;details class=&quot;panel&quot; id=&quot;log&quot;&gt;&lt;summary&gt;查看 165 对重叠记录&lt;/summary&gt;&lt;p&gt;按交集体积从大到小排列。实体代号只用于本页，同一代号代表同一实体。体积大小不能直接表示问题的严重程度。&lt;/p&gt;
+&lt;div class=&quot;controls&quot;&gt;&lt;select aria-label=&quot;按交集体积筛选&quot; id=&quot;filter&quot;&gt;&lt;option value=&quot;0&quot;&gt;全部记录&lt;/option&gt;&lt;option value=&quot;1&quot;&gt;至少 1 mm³&lt;/option&gt;&lt;option value=&quot;10&quot;&gt;至少 10 mm³&lt;/option&gt;&lt;option value=&quot;100&quot;&gt;至少 100 mm³&lt;/option&gt;&lt;/select&gt;
+&lt;div&gt;&lt;button id=&quot;prev&quot;&gt;上一页&lt;/button&gt;&lt;button id=&quot;next&quot;&gt;下一页&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p aria-live=&quot;polite&quot; id=&quot;info&quot;&gt;&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;序号&lt;/th&gt;&lt;th&gt;实体 A&lt;/th&gt;&lt;th&gt;实体 B&lt;/th&gt;&lt;th&gt;交集 mm³&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;rows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/details&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;&lt;small&gt;03&lt;/small&gt;怎样核对计算结果？&lt;/h2&gt;
+&lt;p&gt;抽取 6 对重叠样例，用原版网页重新导入并测量，再交换两件的求交顺序。分组计算、网页复测和反向求交的结果四舍五入到 0.001 mm³ 后一致。三种计算使用同一几何内核，仍需实物或独立方法验证。&lt;/p&gt;
+&lt;div class=&quot;note&quot;&gt;&lt;b&gt;复查顺序&lt;/b&gt;　先核对锁紧环与轴承、支撑柱与带轮等刚性件的相对位置，再确认飞轮和进球轮的重叠是否来自弹性件或简化外形。本次只检查一个静态姿态，未验证全程运动、装入路径、强度或赛规。&lt;/div&gt;
+&lt;/section&gt;&lt;/main&gt;
+&lt;footer&gt;CAD Mentor 3.0　·　单次 STEP 导出实测　·　仅展示脱敏数据与示意图&lt;/footer&gt;
+&lt;script&gt;
+const records=[[1,2,1496.492862],[3,1,1496.492862],[4,5,946.489119],[6,7,946.489119],[8,9,946.489119],[10,11,946.489119],[12,13,886.761693],[14,15,886.761693],[16,17,886.761693],[18,19,886.761693],[20,21,886.761693],[22,23,886.761693],[24,25,886.761693],[26,27,886.761693],[28,29,886.761693],[30,31,886.761693],[32,33,132.312482],[4,34,100.02831],[9,35,100.02831],[7,36,100.02831],[11,37,100.02831],[38,39,96.897038],[40,41,95.984074],[42,43,77.946912],[44,45,77.591548],[44,42,77.591494],[45,43,77.591386],[45,46,77.589772],[46,42,77.544256],[47,45,77.542563],[47,42,77.12516],[48,25,64.778645],[49,8,60.696925],[50,6,60.696925],[51,52,60.154823],[53,32,56.971318],[54,55,55.163953],[56,57,54.632175],[57,52,54.632175],[58,59,54.026901],[60,61,54.026901],[55,62,44.728408],[63,62,44.728408],[41,62,44.728408],[64,32,36.963738],[39,33,29.291999],[65,62,26.942861],[66,67,25.227153],[68,62,23.122188],[23,33,18.993725],[69,70,18.757604],[71,72,18.757451],[73,62,16.546738],[74,62,16.425751],[75,62,14.954491],[76,62,14.954491],[51,57,14.755023],[59,57,14.755023],[48,24,13.424243],[66,77,13.340947],[78,33,12.928124],[79,33,12.928124],[80,33,12.928124],[81,33,12.928124],[82,33,12.928124],[83,33,12.928124],[84,33,12.928124],[85,33,12.928124],[86,4,12.412959],[4,87,12.412959],[4,88,12.412959],[4,89,12.412959],[90,9,12.412959],[9,91,12.412959],[9,92,12.412959],[9,93,12.412959],[94,7,12.412959],[7,95,12.412959],[7,96,12.412959],[7,97,12.412959],[11,98,12.412959],[99,11,12.412959],[11,100,12.412959],[11,101,12.412959],[4,102,11.658849],[4,103,11.658849],[9,104,11.658849],[9,105,11.658849],[7,106,11.658849],[7,107,11.658849],[11,108,11.658849],[11,109,11.658849],[66,110,10.487936],[66,111,10.487936],[62,112,9.776555],[57,113,9.375393],[114,62,7.492669],[13,33,7.264994],[15,33,7.264994],[17,33,7.264994],[18,33,7.264994],[21,33,7.264994],[26,33,7.264994],[25,33,7.264994],[28,33,7.264994],[30,33,7.264994],[115,62,5.385893],[116,62,5.282256],[117,62,5.282256],[118,119,5.139001],[120,119,5.134843],[121,122,5.12301],[123,124,5.122978],[125,126,5.122929],[127,128,5.122921],[129,130,5.12292],[131,132,5.109106],[133,134,5.109106],[135,136,5.109106],[137,138,5.105323],[139,140,5.105285],[141,142,5.059188],[66,143,5.057296],[144,145,4.524266],[146,147,4.52424],[148,149,4.462738],[150,151,4.462652],[152,153,4.46265],[154,33,3.886188],[155,62,3.747598],[156,62,3.747598],[157,62,3.747598],[158,62,3.747598],[62,159,2.988319],[63,74,2.953294],[62,160,2.554684],[161,162,2.048312],[163,164,2.048312],[63,165,1.704313],[53,33,1.666236],[48,33,1.666236],[166,33,1.312548],[66,60,1.01132],[167,168,0.636699],[169,168,0.632755],[170,171,0.625663],[172,170,0.622456],[173,174,0.559322],[175,176,0.559322],[177,178,0.559322],[179,180,0.559322],[181,182,0.158785],[183,184,0.158785],[58,185,0.152853],[186,61,0.152853],[186,187,0.152853],[188,185,0.152853],[189,40,0.152853],[54,190,0.152853],[191,42,0.119469],[191,45,0.119468],[64,33,0.08394],[40,62,0.08394],[54,62,0.08394],[38,33,0.08394]];
+const el=id=&gt;document.getElementById(id);
+let page=0;
+function render(all=false){
+ const list=records.filter(x=&gt;x[2]&gt;=Number(el(&#x27;filter&#x27;).value)),start=all?0:page*15,end=all?list.length:Math.min(start+15,list.length);
+ el(&#x27;prev&#x27;).disabled=!page;el(&#x27;next&#x27;).disabled=end===list.length;
+ el(&#x27;info&#x27;).textContent=&#x27;第 &#x27;+(start+1)+&#x27;–&#x27;+end+&#x27; 对，共 &#x27;+list.length+&#x27; 对&#x27;;
+ el(&#x27;rows&#x27;).replaceChildren();
+ list.slice(start,end).forEach(([a,b,v],i)=&gt;{let row=el(&#x27;rows&#x27;).insertRow();for(let n of [start+i+1,&#x27;P&#x27;+a,&#x27;P&#x27;+b,v.toFixed(6)])row.insertCell().textContent=n});
+}
+el(&#x27;filter&#x27;).onchange=()=&gt;{page=0;render()};
+el(&#x27;prev&#x27;).onclick=()=&gt;{page--;render()};
+el(&#x27;next&#x27;).onclick=()=&gt;{page++;render()};
+window.onbeforeprint=()=&gt;render(true);window.onafterprint=()=&gt;render();render();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
+"></iframe></section>
+<footer><span>Cat Matter　 /　 CAD Mentor</span><a href="https://firsthub.site/" rel="noopener noreferrer">回到 FIRSTHub ↗</a></footer>
+</main>
+<script>'use strict';
+// Shared between the offline experiment and the review dialog.
+class MotorAccessLab extends HTMLElement {
+ connectedCallback(){
+  if(this.shadowRoot)return;
+  const root=this.attachShadow({mode:'open'});
+  root.innerHTML=`<style>*{box-sizing:border-box}
+#predict,#still,.service[hidden],.predicting .checks,.predicting .motion,.predicting .verdict,.predicting .presets,.predicting .panel:not(#predict),.predicting .service,.predicting .legend span:nth-child(even){display:none}
+.predicting #predict,.predicting #still{display:block}
+#still{padding:12px 18px;font-weight:600}
+#predict h2{margin:10px 0;font-size:19px}
+#predict p,.service p{margin:7px 0 0;font-size:14px;color:#435f56}
+#tryOut{margin-top:18px;width:100%}
+.service{margin-top:14px;padding:15px 18px;background:#e5efeb;display:flex;justify-content:space-between;align-items:center;gap:15px;border-radius:12px;flex-wrap:wrap}
+.service>div{flex:1;min-width:min(260px,100%)}
+:host{display:block;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#193631;background:#f4f7f5;--green:#185843;--edge:#d7e2dd;--grey:#586d68;--red:#ae3725}
+main{max-width:1180px;margin:auto;padding:clamp(12px,2.4vw,34px)}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,3vw,30px);line-height:1.3;letter-spacing:-.7px}h2{font-size:16px}
+small,.hint{color:var(--grey);font-size:13px}.kicker{font-size:11px;letter-spacing:1.8px;font-weight:750;color:var(--green);margin-bottom:5px}
+header,.row,.legend,.motion,.pair,.presets{display:flex;align-items:center;gap:10px}
+header,.row,.pair{justify-content:space-between}header{flex-wrap:wrap;margin-bottom:17px}
+button,input{font:inherit;color:inherit;accent-color:var(--green)}
+button{cursor:pointer;background:white;border:1px solid var(--edge);border-radius:9px;padding:8px 13px;font-weight:550;font-size:14px}
+button:hover{border-color:#70a290;background:#f5faf8}button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover{background:#124735}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #5d9ccf;outline-offset:2px}
+.presets{gap:4px;flex-wrap:wrap;background:#e5ede9;border-radius:11px;padding:4px}
+.presets button{background:none;border:1px solid transparent;padding:6px 10px;font-size:13px;color:#47605a}
+.presets [aria-pressed=true]{background:white;color:#134d3a;box-shadow:0 1px 4px #142f2519}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:15px;align-items:start}
+.panel,.stage{background:white;border-radius:16px;border:1px solid var(--edge);min-width:0;overflow:hidden}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px}
+.checks button{padding:9px 12px;text-align:left;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px}
+.checks b{font-size:14px}.checks small{font-size:12px;font-weight:650}.checks button[aria-pressed=true]{border-color:#397667;box-shadow:inset 0 0 0 1px #397667;background:#f0f8f5}
+.checks button[aria-pressed=true][data-state=hit]{border-color:#ce6550;background:#fff6f2;box-shadow:inset 0 0 0 1px #ce6550}
+[data-state=hit] small{color:var(--red)}[data-state=touch] small{color:#985d09}[data-state=clear] small{color:var(--green)}
+.figure{border-block:1px solid #e4ebe8;background-color:#f9fbfb;background-image:radial-gradient(#d8e3df .8px,transparent .9px);background-size:16px 16px}
+svg{display:block;width:100%;height:auto;font:600 15px system-ui,"Microsoft YaHei",sans-serif}
+.legend{font-size:12px;gap:16px;justify-content:center;flex-wrap:wrap;padding:0 8px 12px;color:#516963}
+.legend span:before{content:"";background:var(--c);display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.motion{padding:13px 16px}.motion button{flex-shrink:0;min-width:80px}.motion output{font-size:13px;font-variant-numeric:tabular-nums;min-width:100px;text-align:right}
+input[type=range]{cursor:pointer;width:100%;min-width:0;margin:0}
+.verdict{padding:14px 17px;background:#eef6f1;border-top:1px solid #d9e7de}
+.verdict[data-state=hit]{background:#fff4ee;border-color:#f1d7ca}.verdict[data-state=hit] h2{color:var(--red)}
+.verdict[data-state=touch]{background:#fffaec}.verdict p{font-size:14px;margin-top:4px}
+.panel{padding:18px}.panel>.hint{margin:5px 0 12px}.pair{font-size:14px;gap:6px}
+input[type=number]{width:75px;border:1px solid #cbd9d3;border-radius:7px;padding:5px 4px;text-align:right;font-variant-numeric:tabular-nums;background:#fbfdfc}
+input:invalid{border-color:var(--red);background:#fff3ee}
+.field{margin:12px 0}.field input[type=range]{display:block;margin:8px 0 0}
+details{border-top:1px solid var(--edge);padding-top:12px;margin-top:15px;font-size:14px}
+summary{cursor:pointer;font-weight:600;color:var(--green)}.order{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;cursor:pointer;margin:16px 0 5px}
+.order input{width:17px;height:17px;margin:0;flex-shrink:0}
+#download{width:100%;margin-top:12px}#invalid{color:var(--red);font-size:13px}
+footer{padding:12px 2px;color:#51655f;font-size:13px}footer details{margin-top:10px;font-size:13px}
+footer p{margin-top:6px}.muted{color:#6c827c;font-weight:400;font-size:12px}
+@media(max-width:890px){.grid{grid-template-columns:1fr}.fields{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}.pair{font-size:13px;flex-wrap:wrap}.field{margin:6px 0}.panel>.hint{margin-bottom:7px}.checks button{padding:8px}}
+@media(max-width:570px){.fields{display:block}.checks{padding:8px;gap:5px}.checks b{font-size:13px}.checks button{flex-direction:column;padding:6px 2px}.presets{width:100%;justify-content:space-between;gap:0}.presets button{font-size:12px;padding:6px 4px}.motion{gap:6px;padding:10px}.motion button{min-width:62px;padding:7px 6px;font-size:13px}.motion output{min-width:79px;font-size:12px}.legend{gap:9px;font-size:11px}.panel{padding:14px}.field{margin:12px 0}.pair{font-size:14px}svg{font-size:21px}.verdict{padding:12px}.verdict h2{font-size:15px}}
+.legend span:nth-child(1){--c:#397cca}.legend span:nth-child(2){--c:#d09429}.legend span:nth-child(3){--c:#81918e}.legend span:nth-child(4){--c:#eb4d32}
+</style>
+<main>
+<header>
+<div><div class="kicker">CAD MENTOR　/　装配实验</div><h1>电机装得进去吗？</h1></div>
+<nav class="presets" aria-label="切换示例">
+<button data-preset="head">螺丝被挡</button><button data-preset="tool">工具被挡</button><button data-preset="final">装好也撞</button><button data-preset="free">留足空间</button>
+</nav>
+</header>
+<div class="grid">
+<section class="stage">
+<div id="still">装好后的侧剖图　·　单位 mm</div>
+<div class="checks" aria-label="选择检查步骤">
+<button data-mode="0"><b>① 装好后</b><small></small></button>
+<button data-mode="1"><b>② 放螺丝</b><small></small></button>
+<button data-mode="2"><b>③ 伸工具</b><small></small></button>
+</div>
+<div class="figure">
+<svg id="section" viewBox="0 0 760 335" role="img" aria-label="沿螺丝轴线剖开的电机安装示意图"></svg>
+<div class="legend"><span>螺丝</span><span>工具</span><span>邻近零件</span><span>相撞区域</span></div>
+</div>
+<div class="motion"><button class="primary" id="play">重播</button><input aria-label="螺丝装入进度" type="range" id="position" min="0" max="1000" value="0"><output id="distance"></output><button id="locate">看卡点</button></div>
+<div class="verdict" aria-live="polite" id="result"><h2 id="headline"></h2><p id="reason"></p></div>
+</section>
+<section class="panel" id="predict">
+<small>维修任务　/　赛前换电机</small>
+<h2>不拆灰色零件，能把这颗螺丝沿轴线向右退出吗？</h2>
+<p>螺杆长 16 mm，头部直径 7 mm、厚 4 mm。横向虚线标出螺丝轴线。</p>
+<p>先在图上想一下，螺丝头会经过哪里？</p>
+<details><summary>给我一点提示</summary><p>从轴线到灰色零件有 2.5 mm。看看螺丝头从轴线向上占了多少。</p></details>
+<button id="tryOut" class="primary">向右退出螺丝 →</button>
+</section>
+<section class="panel">
+<div class="row"><h2>换成你的尺寸</h2><small>单位 mm</small></div>
+<p class="hint" id="source">当前是教学示例。照图量 A 和 B，先试着拖动 B。</p>
+<div id="mainFields" class="fields"></div>
+<details id="more"><summary>螺丝头、工具和挡件尺寸</summary><div id="extraFields"></div><p class="hint">工具按靠近螺丝头这一段的最大外径估算。若有粗套筒，记得算进去。</p></details>
+<p id="invalid" role="alert"></p>
+<label class="order"><input type="checkbox" id="reverse">试试先装电机，再装挡件</label>
+<p class="hint" id="orderHint"></p>
+<button id="download">保存检查记录 ↓</button>
+</section>
+</div>
+<div class="service"><div><h2 id="serviceTitle"></h2><p id="serviceNote"></p></div><button id="challenge">重置并试做维修任务</button></div>
+<footer>简化侧剖图 · 尺寸由你填写，未读取 STEP。红色表示重叠，贴边也要预留余量。
+<details><summary>量哪里？这次检查能说明什么？</summary>
+<p>A 从电机安装板外表面沿螺丝轴线量到挡件近端。B 从轴线垂直量到挡件最近边缘，若挡件盖过轴线就填 0。只检查这一件挡件，按直角边、无倒角估算。</p>
+<p>从螺丝尖刚到孔口开始，沿轴线推到头部贴板。分别检查最终位置、整个螺丝行程和跟随螺丝头的直柄工具。工具这一项只评价工具本身。假设孔已对准且足够深，板和电机仅作示意。</p>
+<p>未检查螺丝如何送到孔口、工具从远处如何插入、斜插、手指或扳手转动空间、螺纹配合及公差。先装电机时，挡件只在最终位置参加检查，还要单独验证它自己的装入路径和后续维修空间。</p>
+</details></footer>
+</main>
+`;
+  const $=id=>root.getElementById(id);
+  const fields={
+   A:['A　板面到挡件',10,0.1,80],
+   B:['B　轴线到挡件',2.5,0,20],
+   L:['螺丝杆长（不含头）',16,1,65],
+   d:['螺杆直径',4,1,16],D:['螺丝头直径',7,1,30],H:['螺丝头厚度',4,0.5,20],
+   W:['工具外径',4,0.5,35],T:['检查的工具长度',30,2,120],t:['挡件厚度',4,0.5,35]
+  };
+  const options={head:[{},1],tool:[{B:4.2,W:10},2],final:[{A:2},0],free:[{B:6,W:10},1]};
+  const defaults=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v[1]]));
+  const fmt=x=>Number(x.toFixed(2)).toString();
+  const buttons=[...root.querySelectorAll('[data-mode]')];
+  let v={...defaults},preset='head',mode=1,q=0,reverse=false,checks,raf=0,valid=true;
+  const names=['装好后','放螺丝','伸工具'];
+  const labels={clear:'无重叠',hit:'有干涉',touch:'刚好贴边',absent:'挡件未装'};
+  const eps=1e-7;
+  // q measures the head underside from the mounting plane. For each cylinder [q+a,q+b]
+  // its sweep over q in [0,L] is one interval. Evaluate that union, not animation frames.
+  function evaluate(x,stage){
+   const {A,B,t,d,D,H,W,T,L}=x,travel=stage===0?0:L;
+   const parts=stage===2?[['工具',H,H+T,W/2]]:[['螺丝头',0,H,D/2],['螺杆',-L,0,d/2]];
+   const all=parts.map(([part,a,b,r])=>{
+     const depth=Math.min(A+t,b+travel)-Math.max(A,a),radial=r-B;
+     const lo=Math.max(0,A-b),hi=Math.min(travel,A+t-a);
+     const state=Math.min(depth,radial)<-eps?'clear':Math.min(depth,radial)>eps?'hit':'touch';
+     return {state,part,a,b,r,radial,depth,lo,hi,spot:(lo+hi)/2};
+   });
+   const worst=all.find(o=>o.state==='hit')||all.find(o=>o.state==='touch')||all[0];
+   return {...worst,all};
+  }
+  function calc(){
+   checks=buttons.map((_,i)=>evaluate(v,i));
+   if(reverse)for(const i of [1,2])checks[i].state='absent';
+  }
+  function issue(c){return ['hit','touch'].includes(c.state)}
+  function summary(i){
+   const c=checks[i],{A,B,H,L,D,W}=v;
+   if(c.state==='absent')return '这一步还没装挡件。';
+   if(c.state==='touch')return c.part+'刚好贴边，理论间隙是 0 mm。';
+   if(c.state==='hit'){
+     const where=i===0?'贴板时':'头部距板 '+fmt(c.lo)+'–'+fmt(c.hi)+' mm 之间，';
+     return where+c.part+'与挡件相撞。B 还差 '+fmt(c.radial)+' mm，增至 '+fmt(c.r)+' mm 也只是贴边。';
+   }
+   if(i===0)return A>H?'螺丝头离挡件还有 '+fmt(A-H)+' mm 的轴向距离。':'螺丝头径向余量 '+fmt(B-D/2)+' mm。';
+   if(i===1)return A>L+H?'整个行程都在挡件左边。':'螺丝头通过时，径向余量 '+fmt(B-D/2)+' mm。';
+   return c.depth<0?'所选工具段与挡件在轴向错开。':'工具经过时，径向余量 '+fmt(B-W/2)+' mm。';
+  }
+  function message(){
+   const [f,s,t]=checks;
+   if(issue(f))return '装好后仍会'+(f.state==='hit'?'相撞':'贴边')+'，换顺序也解决不了。';
+   if(reverse)return '先装电机能避开这件挡件。再检查挡件能否装入，以及以后能否拆出螺丝。';
+   if(issue(s))return '装好后有空间，装入时螺丝却会'+(s.state==='hit'?'被挡住。':'贴边。');
+   if(issue(t))return '螺丝能通过，工具却会'+(t.state==='hit'?'被挡住。':'贴边。');
+   return '三项都没碰到这件挡件。还要实测起手和转动空间。';
+  }
+  // Service always assumes the neighbouring part is in place, regardless of assembly order.
+  function service(){
+   const paths=[0,1,2].map(i=>evaluate(v,i));
+   const problem=paths.find(x=>x.state==='hit')||paths.find(issue);
+   const gap=v.B-Math.max(v.D,v.W)/2;
+   $('serviceTitle').textContent=problem?'维修复查 · '+problem.part+(problem.state==='hit'?'仍受阻':'刚好贴边'):'维修复查 · 直线路径无重叠';
+   $('serviceNote').textContent=(reverse?'先装电机改变了装配顺序。维修时，灰色零件还在原处。':'保留灰色零件，沿原路拆出。')+
+     (problem?' 如果只改 B，要留多大空间？':' 再试试更粗的工具。')+
+     (preset==='head'||Object.keys(defaults).every(k=>k==='B'||v[k]===defaults[k])?' 原方案 B 为 2.5 mm，当前 '+fmt(v.B)+' mm，'+
+      (gap>eps?'螺丝头可多留 '+fmt(gap)+' mm。':gap<-eps?'螺丝头还差 '+fmt(-gap)+' mm 才贴边。':'正好贴边。'):'');
+  }
+  function draw(){
+   const {A,B,H,L,t,d,D,W,T}=v,tool=mode===2,c=checks[mode],present=!reverse||mode===0;
+   const k=Math.min(13.5,153/L,458/Math.max(A+t,L+H+(tool?T:0)),104/Math.max(D/2,B,tool?W/2:0));
+   const o=202,y=174,X=a=>o+a*k,Y=r=>y-r*k,blue='#245f9d',grey='#506963';
+   const rect=(x,y,w,h,fill,line='none',rx=0,attr='')=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" rx="'+rx+'" fill="'+fill+'" stroke="'+line+'" '+attr+'/>';
+   const line=(x,y,u,w,color=grey,attr='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+w+'" stroke="'+color+'" '+attr+'/>';
+   const txt=(x,y,s,color=grey,anchor='middle',attr='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+color+'" '+attr+'>'+s+'</text>';
+   const halo='paint-order="stroke" stroke="#f9fbfb" stroke-width="6" stroke-linejoin="round"';
+   const dim='marker-start="url(#tip)" marker-end="url(#tip)"';
+   let g='<defs><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#607875"/><stop offset=".35" stop-color="#9eb2af"/><stop offset="1" stop-color="#344c4a"/></linearGradient><linearGradient id="bolt" x2="0" y2="1"><stop stop-color="#548ed2"/><stop offset=".25" stop-color="#aacefb"/><stop offset=".7" stop-color="#518bd2"/><stop offset="1" stop-color="#2c609e"/></linearGradient><pattern id="thread" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)"><path d="M0 0V6" stroke="#255993" stroke-width="2"/></pattern><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#344944" opacity=".38" stroke-width="2"/></pattern><marker id="tip" orient="auto-start-reverse" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#506963"/></marker></defs>';
+   const r=d*k/2+2,ph=118;
+   g+=rect(21,y-ph+21,144,2*ph-42,'url(#metal)','#344d49',10);
+   for(let j=0;j<7;j++)g+=rect(43+j*14,y-ph+17,7,2*ph-34,'#415d5a','#304b46',3);
+   g+=rect(145,y-ph+12,25,2*ph-24,'#728d88','#345550',3);
+   g+=rect(170,y-ph,32,2*ph,'#badacb','#366e5a',3)+rect(170,y-ph,32,2*ph,'url(#hatch)');
+   g+=rect(o-k*L-9,y-r,k*L+10,r*2,'#eef3f6','#53726e',1);
+   g+=txt(90,319,'电机')+txt(201,319,'安装板','#24634f');
+   const left=X(A),right=X(A+t),bottom=Y(B),tagX=Math.max(365,Math.min(642,right+82));
+   g+='<g opacity="'+(present?1:.3)+'">'+rect(left,50,k*t,bottom-50,'#c4cecd','#526662',1)+rect(left,50,k*t,bottom-50,'url(#hatch)')+'</g>';
+   g+=line((left+right)/2,50,(left+right)/2,30)+line((left+right)/2,30,tagX,30)+txt(tagX,34,present?'已装零件':'稍后安装',grey,'middle',halo);
+   if(mode!==0){
+     const s=tool?H:0,end=L+H+(tool?T:0),radius=(tool?W:D)/2;
+     g+=rect(X(s),Y(radius),k*(end-s),2*k*radius,tool?'#e5aa221d':'#4d91d518',tool?'#b17b19':'#528bc3',2,'stroke-dasharray="6 5" stroke-width="1.6"');
+     g+=line(X(s),Y(-radius)+3,X(s),276,'#879999','stroke-dasharray="3 4"')+line(X(end),Y(-radius)+3,X(end),276,'#879999','stroke-dasharray="3 4"');
+     g+=line(X(s),275,X(end),275,tool?'#aa7417':blue,'stroke-width="2"');
+     g+=txt(Math.max(359,X((s+end)/2)),302,tool?'工具经过的范围':'螺丝头经过的范围',tool?'#99630e':blue,'middle',halo);
+   }
+   g+=rect(X(q-L),Y(d/2),L*k,k*d,'url(#bolt)',blue,2)+rect(X(q-L),Y(d/2),L*k,k*d,'url(#thread)');
+   g+=rect(X(q),Y(D/2),H*k,D*k,'url(#bolt)',blue,Math.min(4,H*k/4));
+   g+=rect(X(q+H)-Math.min(7,k*H*.45),Y(D*.2),Math.min(7,k*H*.45),.4*k*D,'#183e6e');
+   if(tool)g+=rect(X(q+H),Y(W/2),k*T,W*k,'#f3c567','#a9731f',2)+line(X(q+H),Y(W/4),X(q+H+T),Y(W/4),'#ffedbc','stroke-width="3"');
+   g+=line(15,y,742,y,'#304e58','stroke-dasharray="11 5 2 5" opacity=".7"');
+   const ax=Math.max(269,(o+left)/2);
+   g+=line(o,43,o,85)+line(o,65,left,65,grey,k*A>13?dim:'')+txt(ax,59,'A  '+fmt(A),grey,'middle',halo);
+   const bx=Math.min(704,Math.max(342,right+42));
+   g+=line(right,bottom,bx+8,bottom)+line(bx,bottom,bx,y,grey,k*B>13?dim:'');
+   g+=line(bx,bottom,bx,101)+txt(bx,94,'B  '+fmt(B),grey,'middle',halo);
+   let contact=false;
+   if(present)for(const part of c.all){
+     const x0=Math.max(left,X(q+part.a)),x1=Math.min(right,X(q+part.b)),y0=Y(part.r);
+     if(x1<x0-eps||bottom<y0-eps)continue;
+     const touch=Math.min(x1-x0,bottom-y0)<eps,red=touch?'#b07513':'#cb3824';
+     g+=rect(x0,y0,Math.max(1,x1-x0),Math.max(1,bottom-y0),touch?'#edaf38':'#ff6045',red,0,'stroke-width="2"');
+     if(!contact){
+       const px=(x0+x1)/2,py=(bottom+y0)/2,tx=px>525?px-111:px+108;
+       g+='<circle cx="'+px+'" cy="'+py+'" r="16" fill="none" stroke="'+red+'" stroke-width="2.5"/>'+line(px,py+16,tx,239,red,'stroke-width="1.8"')+txt(tx,245,part.part+(touch?'贴边':'撞到这里'),red,'middle',halo);
+     }
+     contact=true;
+   }
+   $('section').innerHTML=g;
+   $('position').value=Math.round(1000*(1-q/L));$('distance').textContent='距板 '+fmt(q)+' mm';
+   $('position').setAttribute('aria-valuetext',$('distance').textContent+(contact?'，接触挡件':''));
+  }
+  function halt(){
+   cancelAnimationFrame(raf);raf=0;$('play').textContent='重播';$('play').disabled=mode===0;
+  }
+  function choose(i){
+   halt();mode=i;calc();
+   const c=checks[i];
+   q=issue(c)?c.spot:i===0?0:v.L/2;
+   buttons.forEach((b,j)=>{
+     b.setAttribute('aria-pressed',i===j);b.dataset.state=checks[j].state;
+     b.querySelector('small').textContent=labels[checks[j].state];
+   });
+   $('locate').disabled=i===0||!issue(c);
+   $('position').disabled=$('play').disabled=i===0;
+   $('result').dataset.state=c.state;
+   $('headline').textContent=message();
+   $('reason').textContent=summary(i)+(issue(c)?' 试着增大 B。':i===0?' 切到「放螺丝」看装入过程。':i===2?' 这里只看工具本身。':'');
+   $('orderHint').textContent=reverse?(i===0?'挡件已放回，检查最终位置。':'淡色零件暂时移开。点「装好后」看放回去会怎样。'):'默认邻近零件已经固定。';
+   service();draw();
+  }
+  function beginTask(){
+   root.querySelector('[data-preset="head"]').click();
+   choose(0);
+   root.querySelector('main').classList.add('predicting');
+   $('predict').querySelector('details').open=false;
+   $('more').open=false;
+  }
+  $('challenge').onclick=()=>{beginTask();$('tryOut').focus({preventScroll:true});this.scrollIntoView({block:'start'})};
+  $('tryOut').onclick=()=>{
+   root.querySelector('main').classList.remove('predicting');
+   choose(1);
+   const end=q,start=performance.now();
+   $('play').textContent='退出中';$('play').disabled=true;
+   function withdraw(t){
+    q=end*Math.min(1,Math.max(0,t-start)/1650);draw();
+    if(q>=end-eps)halt();else raf=requestAnimationFrame(withdraw);
+   }
+   raf=requestAnimationFrame(withdraw);
+   $('position').focus({preventScroll:true});
+   if(innerWidth<890)this.scrollIntoView({block:'start'});
+  };
+  function replay(){
+   if(raf){halt();$('play').textContent='继续';return}
+   const start=$('play').textContent==='继续'?q:v.L;
+   const stop=issue(checks[mode])&&start>checks[mode].spot+eps?checks[mode].spot:0;
+   const time=performance.now();$('play').textContent='暂停';
+   function step(now){
+     q=Math.max(stop,start-v.L*Math.max(0,now-time)/3600);draw();
+     if(q<=stop+eps)halt();else raf=requestAnimationFrame(step);
+   }
+   raf=requestAnimationFrame(step);
+  }
+  function refresh(){
+   halt();
+   const bad=Object.keys(fields).find(key=>!$(key).validity.valid);
+   valid=!bad&&v.D>=v.d;
+   $('invalid').textContent=bad?'请填写 '+fields[bad][2]+' 至 '+fields[bad][3]+' mm 的数值，精确到 0.1 mm。':!valid?'螺丝头直径不能小于螺杆直径。':'';
+   $('download').disabled=!valid;
+   root.querySelector('.service').hidden=!valid;
+   root.querySelector('.stage').inert=!valid;
+   root.querySelector('.stage').style.opacity=valid?'1':'.4';
+   if(!valid)return;
+   root.querySelectorAll('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.preset===preset));
+   $('source').textContent=preset?'当前是教学示例。照图量 A 和 B，先试着拖动 B。':'当前为手填尺寸，未改动的参数沿用示例。';
+   choose(mode);
+  }
+  for(const [key,[label,value,min,max]] of Object.entries(fields)){
+   const main=['A','B','L'].includes(key);
+   const item=document.createElement('div');item.className='field';
+   item.innerHTML='<label class="pair" for="'+key+'">'+label+'<input required type="number" id="'+key+'" min="'+min+'" max="'+max+'" value="'+value+'" step="0.1"></label>'+
+   (main?'<input aria-label="拖动调整'+label+'" id="'+key+'range" type="range" min="'+min+'" max="'+max+'" step="0.1" value="'+value+'">':'');
+   $(main?'mainFields':'extraFields').append(item);
+   $(key).oninput=()=>{
+     if($(key).validity.valid){
+       v[key]=Number($(key).value);
+       if(main)$(key+'range').value=v[key];
+     }
+     preset='';refresh();
+   };
+   if(main)$(key+'range').oninput=e=>{$(key).value=e.target.value;$(key).oninput()};
+  }
+  root.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{
+   preset=b.dataset.preset;mode=options[preset][1];v={...defaults,...options[preset][0]};
+   reverse=$('reverse').checked=false;
+   for(const key of Object.keys(fields)){
+     $(key).value=v[key];if($(key+'range'))$(key+'range').value=v[key];
+   }
+   refresh();
+  });
+  buttons.forEach((b,i)=>b.onclick=()=>choose(i));
+  $('reverse').onchange=e=>{reverse=e.target.checked;refresh()};
+  $('position').oninput=e=>{halt();q=v.L*(1-e.target.value/1000);draw()};
+  $('play').onclick=replay;$('locate').onclick=()=>choose(mode);
+  this.stop=halt;
+  this.getReport=function getReport(){
+   if(!valid)return '';
+   return ['电机安装空间初筛（'+(preset?'教学示例':'手填，可能含示例默认值')+'，非 STEP 实测）',
+   '顺序为'+(reverse?'先装电机，后装挡件':'先装挡件，后装电机')+'。单位 mm。',
+   Object.keys(fields).map(key=>fields[key][0]+' '+fmt(v[key])).join('，'),
+   ...names.map((n,i)=>n+' · '+labels[checks[i].state]+'。'+summary(i)),message(),
+   $('serviceTitle').textContent+'。'+$('serviceNote').textContent,
+   '仅检查一件挡件与同轴直线装入的螺丝、跟随工具段，从杆尖到达孔口开始。未验证送入起点、孔深、工具转动、手部空间、挡件自身装入路径、公差及拆修。'].join('\n');
+  }
+  $('download').onclick=()=>{
+   const link=document.createElement('a');
+   link.href=URL.createObjectURL(new Blob(['\ufeff'+this.getReport()],{type:'text/plain;charset=utf-8'}));
+   link.download='电机安装空间检查.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+  };
+  refresh();
+  if(this.hasAttribute('lesson'))beginTask();
+ }
+ disconnectedCallback(){this.stop?.()}
+}
+customElements.define('motor-access-lab',MotorAccessLab);
+</script>
+<script>
+const arm=document.querySelector('#arm'),angle=document.querySelector('#angle');
+const fixed=`<defs>
+<linearGradient id="alu" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#e6edff"/><stop offset="1" stop-color="#b1c5eb"/></linearGradient>
+<linearGradient id="steel" x2=".15" y2=".95"><stop stop-color="#657da7"/><stop offset=".5" stop-color="#354971"/><stop offset="1" stop-color="#172644"/></linearGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#547aff"/><stop offset=".47" stop-color="#2e57f1"/><stop offset="1" stop-color="#1c3ed0"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#7a94c4"/><stop offset=".4" stop-color="#e4edff"/><stop offset=".95" stop-color="#7890bc"/></linearGradient>
+<radialGradient id="floor"><stop stop-color="#344675" stop-opacity=".3"/><stop offset="1" stop-color="#4260b3" stop-opacity="0"/></radialGradient>
+<g id="cap"><circle r="36" fill="#142959"/><circle r="32" fill="url(#alu)"/><circle r="25" fill="#6985bd"/><circle cy="1" r="22" fill="url(#steel)"/><circle r="13" fill="url(#edge)"/><path d="M-7-4V4L0 8 7 4V-4L0-8Z" fill="#1d3053"/>${[0,60,120,180,240,300].map(a=>'<circle transform="rotate('+a+')" cy="-28.4" r="2.3" fill="#273f6b"/>').join('')}</g>
+</defs>
+<ellipse cx="145" cy="326" rx="139" ry="32" fill="url(#floor)"/>
+<g stroke="#b4c7e8" stroke-width="1" fill="none"><path d="M42 319H552M144 124V346M253 41V326" stroke-dasharray="5 6"/><path d="M414 52A170 170 0 0 1 375 228" stroke="#688ae6" stroke-width="2" stroke-dasharray="4 6"/></g>
+<path fill="#1b3261" d="M51 309l51-21h139v15l-40 31H51Z"/><path fill="url(#alu)" stroke="#667fae" d="M51 309l46-24h145l-42 33H51Z"/>
+<path fill="#3b5485" d="M200 318l42-33v16l-42 33Z"/>
+<path d="M80 289v13a68 14 0 0 0 136 0v-13Z" fill="url(#steel)"/><ellipse cx="148" cy="289" rx="68" ry="14" fill="#aabddc" stroke="#496490"/>
+<path d="M90 273v14a58 13 0 0 0 116 0v-14Z" fill="url(#blue)"/><ellipse cx="148" cy="273" rx="58" ry="13" fill="#7e9aff"/>
+<path fill="#182d57" d="M99 283l10-39Q114 211 148 211L176 212Q196 217 201 251L210 278Z"/>
+<path fill="url(#alu)" stroke="#4b6498" d="M92 286 107 241Q114 221 139 221T177 244L189 286Q146 296 92 286Z"/>
+<g stroke="#708bcc" stroke-width="1.4" fill="none"><path d="M216 106H150l-20 21H76"/><circle cx="76" cy="127" r="3"/><path d="M160 336l27 14h68"/><circle cx="255" cy="350" r="3"/></g>
+<g font-family="Consolas,monospace" font-size="13" fill="#3d6093"><text x="77" y="119">J2</text><text x="265" y="355">J1</text></g>`;
+function link(x,y,a,l,col){
+ const band=(yy,h,fill,dx=0)=>'<rect x="'+(dx-26)+'" y="'+yy+'" width="'+(l+52)+'" height="'+h+'" rx="'+h/2+'" fill="'+fill+'"/>';
+ let fasteners='';
+ for(let u=46;u<l-34;u+=15)fasteners+='<circle cx="'+u+'" cy="-14" r="3.2" fill="#192e5a"/><circle cx="'+u+'" cy="-13.5" r="1.9" fill="#8299cc"/>';
+ return `<g transform="translate(${x} ${y}) rotate(${a})">
+ ${band(-28,56,'#122853')}${band(-26,49,col)}
+ <rect x="35" y="-4" width="${l-69}" height="17" rx="8.5" fill="#152d61"/>
+ <rect x="37" y="0" width="${l-73}" height="10" rx="5" fill="#b4cbfb"/>
+ <path d="M27-22H${l-25}" stroke="#fff" opacity=".65" stroke-width="1.5"/>${fasteners}</g>`;
+}
+function paint(){
+ const a=Number(angle.value),r=a*Math.PI/180,x=253+170*Math.cos(r),y=106+170*Math.sin(r);
+ const shoulder=Math.atan2(-148,115)*180/Math.PI;
+ let body='';
+ for(let i=17;i>=0;i-=1){
+  const X=i*.85,Y=-i*.48;
+  body+=`<g transform="translate(${X} ${Y})">${link(138,254,shoulder,Math.hypot(148,115),i?'#465f9b':'url(#alu)')}${link(253,106,a,170,i?'#1936ae':'url(#blue)')}</g>`;
+  if(i>1)i-=2;
+ }
+ const joint=(cx,cy,s)=>`<g transform="translate(${cx} ${cy}) scale(${s})"><circle cx="13" cy="-7" r="37" fill="#0e2048"/><circle cx="7" cy="-4" r="37" fill="#3e5790"/><use href="#cap"/></g>`;
+ arm.innerHTML=fixed+body+`<g transform="translate(${x} ${y})">
+ <path d="M-12 5h32v42h-32Z" fill="url(#edge)" stroke="#19396e"/>
+ <path d="M-29 33h58l10-6v24l-9 7h-59Z" fill="#132953"/><path d="M-29 33h59v21h-59Z" fill="url(#steel)"/>
+ <path d="M-29 33l10-6h58l-9 6Z" fill="#7189ba"/>
+ <path d="M-16 55v30h8M16 55v30H8" fill="none" stroke="#10244a" stroke-width="13" stroke-linejoin="round"/>
+ <path d="M-18 54v28h9M14 54v28H8" fill="none" stroke="#a3b9e3" stroke-width="7" stroke-linejoin="round"/>
+ <rect x="-6" y="72" width="12" height="23" rx="2" fill="#f6a840" stroke="#ba6816"/>
+ <circle cx="-21" cy="43" r="2.6" fill="white"/><circle cx="21" cy="43" r="2.6" fill="white"/>
+ <path d="M35 2h35l13-12h38" fill="none" stroke="#7393d0"/><text x="86" y="-18" fill="#2549ce" font-size="17" font-weight="650">${a}°</text>
+ </g>`+joint(138,254,1.1)+joint(253,106,1.04)+joint(x,y,.68);
+ document.getElementById('read').textContent=a+'°';
+}
+angle.oninput=paint;document.getElementById('zero').onclick=()=>{angle.value=15;paint()};paint();
+const tabs=[...document.querySelectorAll('nav a')],save=document.getElementById('continue');
+const lessons=[...document.querySelectorAll('.lesson')];
+function remember(i){
+ save.href='#learn';save.querySelector('span').textContent='继续第 '+(i+1)+' 课';
+ try{localStorage.setItem('catmatter.lesson',String(i))}catch{}
+}
+let currentLesson=0;
+try{currentLesson=Number(localStorage.getItem('catmatter.lesson'))}catch{}
+if(lessons[currentLesson]&&currentLesson>0){lessons[0].open=false;lessons[currentLesson].open=true;remember(currentLesson)}
+lessons.forEach((el,i)=>{el.ontoggle=()=>{if(el.open){for(const o of lessons)if(el!==o)o.open=false;remember(i)}}});
+function show(){
+ const current=tabs.find(a=>a.hash===location.hash)||tabs[0];
+ for(const tab of tabs){
+   const active=tab===current;
+   document.getElementById(tab.hash.slice(1)).hidden=!active;
+   tab.setAttribute('aria-current',active?'page':'false');
+ }
+ if(current.hash!=='#lab')document.querySelector('motor-access-lab').stop();
+ window.scrollTo(0,0);
+}
+document.querySelector('.mainbtn').onclick=()=>{lessons[0].open=true;remember(0)};
+save.onclick=()=>{if(!lessons.some(l=>l.open))lessons[0].open=true;setTimeout(()=>document.querySelector('.lesson[open]')?.scrollIntoView({block:'center'}),50)};
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
